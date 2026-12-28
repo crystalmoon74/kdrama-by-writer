@@ -30,6 +30,7 @@ streamlit run app.py
 | `app.py`, `explorer/`, `build_explorer.py` | 웹 화면, 삼중항 탐색기와 그 자료 |
 | `run_checks.py`, `data/checks.csv` | 확인 문항 8개의 변경 전후 판정 |
 | `run_tests.py`, `tests/`, `TEST_LOG.md` | 테스트와 결과 |
+| `PRD.md` | 기획 문서 |
 | `DECISIONS.md` | 의사결정 로그 |
 
 ## Data / 자료
