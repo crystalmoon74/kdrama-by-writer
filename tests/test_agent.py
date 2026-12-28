@@ -104,7 +104,7 @@ class AgentTest(unittest.TestCase):
         s = run("김은숙 작가의 드라마 추천해 줘", plan(cond("WROTE", "김은숙")))
         rows = s["everyone"]
         self.assertEqual((len(s["picks"]), s["total"], len(rows), len({r[0] for r in rows})), (3, 13, 13, 13))
-        self.assertEqual([r[0] for r in rows[:3]], [p["title"] for p in s["picks"]])        # 추천한 순서 그대로다
+        self.assertEqual([r[0] for r in rows[:3]], ["더 글로리", "더 킹 : 영원의 군주", "미스터 션샤인"])        # 최신 작품부터
         self.assertTrue({"더 글로리", "태양의 후예", "미스터 션샤인"} <= {r[0] for r in rows})
         self.assertTrue(all(r[1] for r in rows))
         self.assertIn("(조건에 맞는 13편 중 3편입니다. 전체 목록은 아래에 있습니다.)", s["answer"])
@@ -169,6 +169,12 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(self.nodes(s), ["Drama:더 글로리"])            # 로맨틱 코미디와 멜로도 로맨스다
         s = run("박해영 드라마 중 로맨스가 아닌 것은?", plan(cond("WROTE", "박해영"), without=[cond("HAS_GENRE", "로맨스")]))
         self.assertNotIn("Drama:나의 아저씨", self.nodes(s))             # 장르가 적히지 않아 확인할 수 없다
+
+    def test_full_list_starts_with_the_newest_drama(self):
+        for made in (plan(cond("WROTE", "김은숙")), plan(without=[cond("ACTED_IN", "공유")])):
+            years = [r[1] for r in run("드라마 추천해 줘", made)["everyone"]]
+            self.assertGreater(len(set(years)), 3)
+            self.assertEqual(years, sorted(years, reverse=True))        # 연도가 빈 작품은 맨 뒤로 간다
 
     def test_only_something_to_rule_out(self):
         s = run("공유가 안 나온 드라마는?", plan(without=[cond("ACTED_IN", "공유")]))

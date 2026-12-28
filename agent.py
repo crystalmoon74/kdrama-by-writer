@@ -148,7 +148,7 @@ class State(TypedDict, total=False):
     confirmed: bool          # 예/아니요 질문의 답
     total: int               # 상한으로 자르기 전의 개수
     triples: list[dict]      # 답의 근거가 된 삼중항
-    everyone: list[list]     # 상한 때문에 다 보이지 못한 답의 전체 명단: [이름, 이유, 주요 출연]. 드라마는 [제목, 연도, 장르]
+    everyone: list[list]     # 상한 때문에 다 보이지 못한 답의 전체 명단: [이름, 이유, 주요 출연]. 드라마는 [제목, 연도, 장르]이고 최신 작품부터
     problem: tuple           # 답하지 못하는 까닭
     answer: str
     written_by: str          # "model", "template", "fixed"
@@ -429,7 +429,8 @@ def recommend(state):
         })
     everyone = []
     if not confirmed and len(ranked) > len(picks):
-        for node in ranked:
+        # 작품 목록은 첫 방송일이 최신인 것부터, 날짜를 모르는 작품은 맨 뒤에 보여 준다
+        for node in ranked if is_list else sorted(ranked, key=lambda n: q.g.nodes[n].get("start") or "", reverse=True):
             if not is_list:
                 genres = [names.label(e.t, lang) for e in around(q, node, "HAS_GENRE")]
                 everyone.append([names.label(node, lang), (q.g.nodes[node].get("start") or "")[:4], ", ".join(genres)])
