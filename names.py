@@ -135,6 +135,12 @@ class Names:
         if norm(name):
             index.setdefault(norm(name), set()).add(node)
 
+    def drama_in(self, text, but=""):
+        """문장에 그대로 적힌 드라마 제목 가운데 가장 긴 것. 없으면 빈 문자열."""
+        text = norm(text).replace(norm(but), " ") if norm(but) else norm(text)
+        return max((k for k, nodes in self.strong.items() if len(k) > 1 and k in text and any(n.startswith("Drama:") for n in nodes)),
+                   key=len, default="")
+
     def label(self, node, lang):
         """영어에서는 작품 이름 뒤에 한국어 제목을 붙인다. 예: My Mister (나의 아저씨)"""
         full = self.g.nodes[node]["name"]

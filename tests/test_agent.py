@@ -75,6 +75,34 @@ class AgentTest(unittest.TestCase):
         self.assertEqual(run("Which dramas are set on Jeju Island?", jeju)["problem"][0], "relation")
         self.assertIn("Drama:우리들의 블루스", self.nodes(run("Which dramas are set on Jeju Island?", jeju, graph="before")))
 
+    def test_leading_actors_come_first(self):
+        made = plan(cond("WORKED_WITH", "Kim Eun-sook"), target="connected", job="actor")
+        s = run("Which actors have worked with Kim Eun-sook more than once?", made)
+        got = self.nodes(s)
+        for who in ("송혜교", "이민호", "김우빈"):
+            self.assertIn(f"Person:{who}", got)
+        self.assertNotIn("Person:김동균", got)          # 5편이지만 모두 조연이다
+        self.assertTrue(all("main cast of" in p["why"][-1] for p in s["picks"]))
+        self.assertEqual((len(s["everyone"]), len({r[0] for r in s["everyone"]})), (s["total"], s["total"]))
+        self.assertEqual([bool(r[2]) for r in s["everyone"]], sorted((bool(r[2]) for r in s["everyone"]), reverse=True))
+
+    def test_most_often_puts_the_count_first(self):
+        made = plan(cond("WORKED_WITH", "Kim Eun-sook"), target="connected", job="actor")
+        for question in ("Which actors work with Kim Eun-sook most often?", "김은숙 작가와 가장 많이 함께한 배우는?"):
+            self.assertEqual(self.nodes(run(question, made))[0], "Person:김동균")
+
+    def test_cast_of_one_drama_follows_the_billing(self):
+        s = run("Who starred in The Heirs?", plan(cond("ACTED_IN", "The Heirs"), target="connected"))
+        self.assertEqual(self.nodes(s)[:3], ["Person:이민호", "Person:박신혜", "Person:김우빈"])
+
+    def test_yes_no_question_when_the_model_drops_the_title(self):
+        made = plan(cond("WROTE", "박지은", korean="박지은"), target="connected", check="박지은", check_korean="박지은")
+        self.assertTrue(run("박지은 작가가 도깨비를 썼어?", made)["answer"].startswith("아니요"))
+        self.assertTrue(run("박지은 작가가 별에서 온 그대를 썼어?", made)["answer"].startswith("네"))
+
+    def test_dramas_have_no_full_list(self):
+        self.assertEqual(run(Q1, GOBLIN)["everyone"], [])
+
     def test_unknown_name_gets_no_recommendation(self):
         s = run("Dramas by the writer of Squid Game?", plan(cond("WROTE", "Squid Game", "same_as_drama")))
         self.assertEqual((s["problem"][0], s["picks"]), ("name", []))

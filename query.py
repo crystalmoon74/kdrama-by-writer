@@ -8,6 +8,7 @@
 import datetime
 import json
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -45,11 +46,27 @@ def load_candidates(g):
     return {n for n, d in g.nodes(data=True) if d.get("doc") in mine and (d.get("start") or "9999") <= today}
 
 
+def load_leads(g):
+    """주요 출연자: {드라마: {배우: 적힌 순서}}. 위키백과 정보 상자의 '출연자' 칸에 오른 사람이다."""
+    docs = {d["title"]: d["file"] for d in json.loads((DATA / "manifest.json").read_text(encoding="utf-8"))["docs"]}
+    leads = {}
+    for drama, d in g.nodes(data=True):
+        if d["type"] != "Drama" or d.get("doc") not in docs:
+            continue
+        line = re.search(r"^출연자: *(.+)$", (DATA / docs[d["doc"]]).read_text(encoding="utf-8"), re.M)
+        listed = [x.strip() for x in re.split(r"\s+(?:외|등|外)(?:,|$)", line[1])[0].split(",")] if line else []
+        cast = {h for h, _, e in g.in_edges(drama, data=True) if e["rel"] == "ACTED_IN"}
+        leads[drama] = {n: listed.index(name) for n in cast
+                        if (name := re.sub(r" \(.+\)$", "", n.removeprefix("Person:"))) in listed}
+    return leads
+
+
 class GraphQuery:
     def __init__(self, g):
         self.g = g
         self.relations = {d["rel"] for *_, d in g.edges(data=True)}
         self.candidates = load_candidates(g)
+        self.leads = load_leads(g)
         self.degree = Counter()
         self.awards = Counter()
         for h, t, d in g.edges(data=True):
@@ -195,9 +212,23 @@ class GraphQuery:
             return sum(w for w, _ in matches[d]) + 0.12 * math.log1p(self.awards[d])
         return sorted(matches, key=lambda d: (-round(score(d), 6), -int((self.g.nodes[d].get("start") or "0").replace("-", "")), d))
 
-    def rank_connected(self, matches):
-        order = {n: min(e.order for _, es in found for e in es) for n, found in matches.items()}
-        return sorted(matches, key=lambda n: (-sum(c for c, _ in matches[n]), order[n]))
+    def led(self, node, found):
+        """찾은 근거에 나온 드라마 가운데 이 배우가 주요 출연자인 작품: {드라마: 적힌 순서}"""
+        dramas = {d for _, es in found for e in es for d in
+                  ([f"Drama:{w}" for w in e.props["works"]] if e.rel == "WORKED_WITH" else [e.t] if e.rel == "ACTED_IN" else [])}
+        return {d: self.leads[d][node] for d in sorted(dramas) if node in self.leads.get(d, {})}
+
+    def rank_connected(self, matches, leads_first=False):
+        """많이 함께한 순서. leads_first 이면 횟수가 적어도 주요 출연자가 먼저다.
+
+        횟수까지 같으면 정보 상자에 먼저 적힌 배우, 출연작이 많은 배우, 문서에 적힌 순서로 정한다.
+        """
+        def key(n):
+            found, led = matches[n], self.led(n, matches[n])
+            count, main = -sum(c for c, _ in found), -len(led)
+            return (*((main, count) if leads_first else (count, main)), min(led.values(), default=99),
+                    -self.degree[n, "ACTED_IN"], min(e.order for _, es in found for e in es))
+        return sorted(matches, key=key)
 
     # ── 결이 비슷한 작가 ───────────────────────────────────────────
     def similar_writer(self, plan, idx):

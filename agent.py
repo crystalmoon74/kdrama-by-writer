@@ -69,7 +69,7 @@ conditions: every condition must hold. Each one follows a single relation.
 - link "works_of_writer": the answer shares that relation with any drama by the writer. "a drama made with a director of Park Hae-young's dramas" is DIRECTED, works_of_writer, Park Hae-young.
 - relation SIMILAR: the user likes a drama or writer and wants something similar without saying how. "something like Goblin" is target drama, SIMILAR, same_as_drama, Goblin. "I love Noh Hee-kyung, which other writer should I try" is target writer, SIMILAR, works_of_writer, Noh Hee-kyung.
 - "Kim Ji-won from My Liberation Notes": the drama only says which Kim Ji-won is meant. Use one condition for Kim Ji-won, none for the drama, and put the drama in context_dramas.
-- Yes/no question about one drama: look it up from the drama and put the other name in check. "Did Kim Eun-sook write My Mister?" is target connected, one condition WROTE, direct, My Mister, and check Kim Eun-sook. "Is Kingdom a zombie drama?" is target connected, HAS_GENRE, direct, Kingdom, and check zombie.
+- Yes/no question about one drama: look it up from the drama and put the other name in check. "Did Kim Eun-sook write My Mister?" is target connected, one condition WROTE, direct, My Mister, and check Kim Eun-sook. "김은숙 작가가 킹덤을 썼어?" is WROTE, direct, 킹덤, and check 김은숙: the drama goes in the condition and the person in check. "Is Kingdom a zombie drama?" is target connected, HAS_GENRE, direct, Kingdom, and check zombie.
 - "박해영 작가 드라마를 연출한 감독이 김은희 작가와 만든 드라마는?" is target drama with two conditions: DIRECTED, works_of_writer, 박해영 and WROTE, direct, 김은희.
 - WORKED_WITH is only for target connected. For dramas made by a writer and someone else together, use WROTE for the writer and DIRECTED or ACTED_IN for the other person.
 - "which actors work with a writer most often" or "more than once": target connected, WORKED_WITH, direct, the writer, and set job.
@@ -144,6 +144,7 @@ class State(TypedDict, total=False):
     confirmed: bool          # 예/아니요 질문의 답
     total: int               # 상한으로 자르기 전의 개수
     triples: list[dict]      # 답의 근거가 된 삼중항
+    everyone: list[list]     # 상한 때문에 다 보이지 못한 답의 전체 명단: [이름, 이유, 주요 출연]
     problem: tuple           # 답하지 못하는 까닭
     answer: str
     written_by: str          # "model", "template", "fixed"
@@ -245,7 +246,8 @@ def settle(plan, question, names):
                     plan["conditions"] = [x for x in conds if x is not c]
                     break
         if plan["check"] and norm(plan["check"]) == norm(plan["conditions"][0]["name"]):    # 같은 이름을 두 번 적었다
-            plan["check"], plan["check_korean"] = (plan["context_dramas"] or [""])[0], ""
+            plan["check"] = (plan["context_dramas"] or [names.drama_in(question, plan["check"])])[0]    # 빠뜨린 제목은 질문에서 찾는다
+            plan["check_korean"] = ""
         for c in plan["conditions"]:
             if c["link"] == "same_as_drama":
                 if other and c["relation"] in PERSON_RELS:
@@ -365,7 +367,11 @@ def recommend(state):
     """순위를 매기고, 고른 것마다 이유와 경로와 출처를 남긴다."""
     q, names = resources(state["graph"])
     lang, matches, is_list = state["lang"], state["matches"], state["plan"]["target"] == "connected"
-    ranked = q.rank_connected(matches) if is_list else q.rank_dramas(matches)
+    if is_list:         # 배우를 찾으면 주요 출연자가 먼저다. '가장 많이'라고 물으면 횟수가 먼저다
+        actors = any(c["relation"] == "ACTED_IN" for c in state["plan"]["conditions"]) or state["plan"]["job"] == "actor"
+        ranked = q.rank_connected(matches, actors and not MOST.search(state["question"]))
+    else:
+        ranked = q.rank_dramas(matches)
     confirmed = state.get("claimed") in matches
     if confirmed:
         ranked = [state["claimed"]]
@@ -389,12 +395,26 @@ def recommend(state):
             "genres": [names.label(e.t, lang) for e in extra if e.rel == "HAS_GENRE"],
             "themes": [names.label(e.t, lang) for e in extra if e.rel == "HAS_THEME"],
             "awards": 0 if is_list else q.awards[node],
-            "why": [reason(path, edges, names, lang) for path, edges in paths],
+            "why": [reason(path, edges, names, lang) for path, edges in paths] + main_cast(q, names, node, matches[node], lang),
             "paths": [path_text(path, names, lang) for path, _ in paths],
             "path_nodes": [path for path, _ in paths],
             "sources": sorted({s for e in own for s in e.sources}),
         })
-    return {"picks": picks, "confirmed": confirmed, "total": len(matches), "triples": list(used.values())}
+    everyone = []
+    if is_list and not confirmed and len(ranked) > len(picks):
+        for node in ranked:
+            why = list(dict.fromkeys(reason(path_nodes(es), es, names, lang) for _, es in matches[node]))
+            everyone.append([names.label(node, lang), "; ".join(why[:4]), " ".join(main_cast(q, names, node, matches[node], lang))])
+    return {"picks": picks, "confirmed": confirmed, "total": len(matches), "triples": list(used.values()), "everyone": everyone}
+
+
+MOST = re.compile(r"\bmost\b|(가장|제일) (많이|자주)|최다", re.I)
+
+
+def main_cast(q, names, node, found, lang):
+    """이 배우가 주요 출연자로 적힌 드라마."""
+    titles = ", ".join(names.label(d, lang) for d in q.led(node, found))
+    return [f"주요 출연: {titles}" if lang == "ko" else f"main cast of {titles}"] if titles else []
 
 
 def reason(path, edges, names, lang):

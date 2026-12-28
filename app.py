@@ -41,7 +41,7 @@ TEXT = {
                   "recommend": "Ranking what fits", "synthesize": "Writing the answer", "no_evidence": "Checking the evidence"},
         "path": "How it connects", "sources": "Sources", "by": "Written by", "view": "View in graph", "awards": "awards",
         "evidence": "Evidence graph", "evidence_sub": "Only the relations used for this answer. Hover or tap a line for details.",
-        "triples": "Triples used", "cols": ["From", "Relation", "To", "Details", "Source"],
+        "everyone": "See the full list ({n})", "all_cols": ["Name", "Why", "Main cast"], "triples": "Triples used", "cols": ["From", "Relation", "To", "Details", "Source"],
         "on_before": "Answered with the “Before” graph.",
         "explore_title": "Explore every relation", "explore_sub": "Pick a centre, then follow the lines to dramas, people, genres and awards.",
         "long": f"Please keep your question under {MAX_QUESTION} characters.",
@@ -67,7 +67,7 @@ TEXT = {
                   "recommend": "순위 정하는 중", "synthesize": "추천 작성 중", "no_evidence": "근거 확인 중"},
         "path": "이어진 경로", "sources": "출처", "by": "작가", "view": "그래프에서 보기", "awards": "회 수상",
         "evidence": "근거 그래프", "evidence_sub": "이 답에 쓴 관계만 보여 줍니다. 선에 마우스를 올리거나 누르면 자세한 내용이 나옵니다.",
-        "triples": "조회한 삼중항", "cols": ["시작", "관계", "끝", "속성", "출처"],
+        "everyone": "전체 명단 보기 ({n})", "all_cols": ["이름", "이유", "주요 출연"], "triples": "조회한 삼중항", "cols": ["시작", "관계", "끝", "속성", "출처"],
         "on_before": "변경 전 그래프로 답했습니다.",
         "explore_title": "모든 관계 둘러보기", "explore_sub": "가운데 놓을 이름을 고르고 드라마, 사람, 장르, 수상으로 이어진 선을 따라가 보세요.",
         "long": f"질문은 {MAX_QUESTION}자까지 쓸 수 있습니다.",
@@ -260,6 +260,10 @@ def result(state, t, lang):
         for i, (col, pick) in enumerate(zip(st.columns(3 if len(picks) > 1 else [2, 1, 1]), picks[row:row + 3]), row):
             with col:
                 card(i, pick, state, t, lang)
+    if state.get("everyone"):
+        with st.expander(t["everyone"].format(n=len(state["everyone"]))):
+            cols = t["all_cols"] if any(row[2] for row in state["everyone"]) else t["all_cols"][:2]
+            st.dataframe([dict(zip(cols, row)) for row in state["everyone"]], hide_index=True, width="stretch")
     if not state["triples"]:
         return
     st.html(f"<h2 class='part'>{t['evidence']}</h2><p class='lead' style='font-size:.95rem;margin-top:.2rem'>{t['evidence_sub']}</p>")

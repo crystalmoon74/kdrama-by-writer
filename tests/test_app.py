@@ -21,6 +21,9 @@ class Fake:
         self.calls.append(state["question"])
         if "boom" in state["question"]:
             raise RuntimeError("secret detail")
+        if "crowd" in state["question"]:
+            yield {"recommend": EMPTY | {"answer": "crowd", "everyone": [["Kim Woo-bin", "2 dramas", "main cast of The Heirs"], ["Someone", "2 dramas", ""]]}}
+            return
         problem = "error" if "flaky" in state["question"] else "empty"
         yield {"route": {"lang": "en", "plan": {"check": False}}}
         yield {"find_seeds": {"problem": (problem, "")}}
@@ -105,6 +108,11 @@ class AppFlow(unittest.TestCase):
         self.assertEqual(len(self.fake.calls), 300)
         self.assertIn("limit for today", self.ask("one more", self.visitor()))
         self.assertEqual(len(self.fake.calls), 300)
+
+    def test_full_list_is_shown(self):
+        self.ask("crowd")
+        self.assertIn("See the full list (2)", [e.label for e in self.at.expander])
+        self.assertEqual(list(self.at.dataframe[0].value["Name"]), ["Kim Woo-bin", "Someone"])
 
     def test_markup_in_a_question_is_escaped(self):
         self.ask("<img src=x onerror=alert(1)>")
