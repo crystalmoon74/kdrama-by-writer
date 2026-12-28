@@ -112,6 +112,7 @@ h1.hero,h1.sub{font-weight:750;letter-spacing:-.035em;line-height:1.08;text-wrap
 h1.hero{font-size:clamp(2.1rem,5.4vw,3.9rem);text-align:center}
 h1.sub{font-size:clamp(1.7rem,3.4vw,2.5rem)}
 p.lead{font-size:1.1rem;opacity:.72;margin:.7rem 0 0;text-wrap:pretty}
+h1.hero,h1.sub,p.lead,.answer{word-break:keep-all}
 p.lead.mid{text-align:center;margin-bottom:1rem}
 .brand{font-weight:700;letter-spacing:-.02em;font-size:1.05rem;white-space:nowrap}
 .keep{white-space:nowrap}
