@@ -27,7 +27,7 @@ except (FileNotFoundError, KeyError):
 
 import fresh                                              # noqa: E402
 
-fresh.load_agent(lambda: (st.cache_resource.clear(), st.cache_data.clear()))
+VERSION = fresh.load_agent().loaded_from
 from agent import MAX_QUESTION, build_agent, resources   # noqa: E402
 from names import REL_LABEL                               # noqa: E402
 
@@ -178,7 +178,7 @@ def shared():
 
 
 @st.cache_data
-def documents():
+def documents(version=VERSION):
     docs = json.loads((ROOT / "data" / "manifest.json").read_text(encoding="utf-8"))["docs"]
     return {d["title"]: "https://ko.wikipedia.org/wiki/" + quote(d["title"].replace(" ", "_")) for d in docs}
 
@@ -188,7 +188,7 @@ def answer(question, graph, t):
     question = " ".join(question.split())
     if len(question) > MAX_QUESTION:
         return None, t["long"]
-    key = (question.casefold(), graph)
+    key = (question.casefold(), graph, VERSION)
     if key in shared().saved:
         return shared().saved[key], ""
     if st.session_state.asked >= MAX_PER_SESSION:

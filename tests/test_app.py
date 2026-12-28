@@ -115,15 +115,18 @@ class AppFlow(unittest.TestCase):
     def test_changed_files_are_loaded_again(self):
         kept = dict(sys.modules)
         self.addCleanup(lambda: sys.modules.update(kept))
-        same = fresh.load_agent(lambda: self.fail("바뀌지 않았는데 비웠다"))
-        self.assertIs(same, agent)
-        cleared = []
+        self.assertIs(fresh.load_agent(), agent)
         with mock.patch.object(fresh, "stamp", lambda: "new files"):
-            newer = fresh.load_agent(lambda: cleared.append(1))
+            newer = fresh.load_agent()
             self.assertIsNot(newer, agent)
             self.assertIsNot(sys.modules["query"], kept["query"])
-            fresh.load_agent(lambda: cleared.append(2))
-        self.assertEqual(cleared, [1])
+            self.assertIs(fresh.load_agent(), newer)
+
+    def test_answers_from_older_code_are_not_reused(self):
+        self.ask("same")
+        with mock.patch.object(fresh, "stamp", lambda: "new files"), mock.patch.object(agent, "loaded_from", "new files"):
+            self.ask("same")
+        self.assertEqual(len(self.fake.calls), 2)
 
     def test_full_list_is_shown(self):
         self.ask("crowd")
