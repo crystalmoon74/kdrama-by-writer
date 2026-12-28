@@ -39,6 +39,13 @@ CASES = [
     ("비슷한 작가", "I love Kim Eun-sook. Which other writer should I try?", lambda s: bool(s.get("writer")) and s["writer"] != "Person:김은숙"),
     ("조건 두 개", "Fantasy dramas by Park Ji-eun?", lambda s: s["picks"] and all("Park Ji-eun" in p["writers"] and "Fantasy" in p["genres"] for p in s["picks"])),
     ("오타", "Recomend other dramas by the writter of Goblin", lambda s: nodes(s) == VERDICTS["1"]["after-en"]["picks"]),
+    ("빼는 조건: 배우", "김은숙이 쓴 드라마 중에 공유가 안 나온 드라마는?", lambda s: s["total"] == 12 and "도깨비" not in s["answer"]),
+    ("빼는 조건: 배우(영어)", "Which Kim Eun-sook dramas do not star Gong Yoo?", lambda s: s["total"] == 12 and "Goblin" not in s["answer"]),
+    ("빼는 조건: 장르", "김은숙 작가의 드라마 중 로맨스가 아닌 것은?", lambda s: nodes(s) == ["Drama:더 글로리"]),
+    ("빼는 조건: 드라마", "Kim Eun-sook dramas except Goblin", lambda s: s["total"] == 12),
+    ("빼는 조건: 사람", "송혜교 빼고 김은숙 작가와 두 번 이상 함께한 배우는?", lambda s: s["total"] == 50 and "Person:송혜교" not in nodes(s)),
+    ("빼는 조건: 작가 두 명", "김은숙이나 박지은 말고 다른 작가 드라마 추천해 줘", lambda s: s["picks"] and not {"김은숙", "박지은"} & {w for p in s["picks"] for w in p["writers"]}),
+    ("확인할 수 없는 조건", "평점이 9점 이상인 김은숙 드라마는?", lambda s: "확인하지 못한 조건을 빼고" in s["answer"]),
     ("별명", "What dramas has IU been in?", lambda s: "Drama:나의 아저씨" in nodes(s)),
 ]
 

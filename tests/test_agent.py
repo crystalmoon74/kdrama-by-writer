@@ -15,7 +15,7 @@ def cond(relation, name, link="direct", korean=""):
 
 
 def plan(*conditions, target="drama", **more):
-    return {"in_scope": True, "target": target, "job": "any", "conditions": list(conditions), "context_dramas": [], "year_from": 0, "year_to": 0,
+    return {"in_scope": True, "target": target, "job": "any", "conditions": list(conditions), "without": [], "context_dramas": [], "year_from": 0, "year_to": 0,
             "check": "", "check_korean": "", "not_covered": ""} | more
 
 
@@ -33,7 +33,7 @@ def run(question, made, answer=None, graph="after"):
         if isinstance(answer, Exception):
             raise answer
         facts = json.loads(content[content.index("{"):content.rindex("}") + 1])
-        return answer or ", ".join(i["title"] for i in facts["items"]), [10, 5]
+        return answer or ", ".join(f"《{i['title']}》" if "year" in i else i["title"] for i in facts["items"]), [10, 5]
     with mock.patch.object(agent, "call_model", fake), mock.patch("sys.stderr"):
         return agent.ask(question, graph)
 
@@ -143,6 +143,51 @@ class AgentTest(unittest.TestCase):
         s = run(Q1, GOBLIN, "Try Secret Garden, The Heirs, Lovers in Paris and also Queen of Tears.")
         self.assertEqual(s["written_by"], "template")
         self.assertNotIn("Queen of Tears", s["answer"])
+
+    def test_short_titles_are_checked_too(self):
+        made = plan(cond("WROTE", "나의 아저씨", "same_as_drama"), cond("ACTED_IN", "손석구"))
+        good = "《나의 해방일지》를 추천합니다. 《나의 아저씨》와 작가가 같습니다."
+        self.assertEqual(run("나의 아저씨 작가 드라마 중 손석구가 나온 것은?", made, good)["written_by"], "model")
+        for extra in ("《시그널》도 좋습니다.", "시그널도 좋습니다.", "《유령》도 좋습니다.", "《미스터 션샤인》도 좋습니다.", "《없는 드라마》도 좋습니다."):
+            s = run("나의 아저씨 작가 드라마 중 손석구가 나온 것은?", made, good + " " + extra)
+            self.assertEqual(s["written_by"], "template", extra)
+        self.assertEqual(run("나의 아저씨 작가 드라마 중 손석구가 나온 것은?", made, "나의 해방일지를 추천합니다.")["written_by"], "template")
+
+    def test_short_english_titles_are_whole_words(self):
+        good = "Try Secret Garden, The Heirs and Lovers in Paris."
+        self.assertEqual(run(Q1, GOBLIN, good + " Signals and Designs aside.")["written_by"], "model")
+        self.assertEqual(run(Q1, GOBLIN, good + " Also try Sign.")["written_by"], "template")
+
+    def test_dramas_without_an_actor(self):
+        s = run("김은숙이 쓴 드라마 중에 공유가 안 나온 드라마는?", plan(cond("WROTE", "김은숙"), without=[cond("ACTED_IN", "공유")]))
+        self.assertEqual(s["total"], 12)
+        self.assertNotIn("쓸쓸하고 찬란하神 - 도깨비", [r[0] for r in s["everyone"]])
+        self.assertTrue(all("자료에 적힌 출연자에 공유 없음" in p["why"] for p in s["picks"]))
+
+    def test_dramas_without_a_genre(self):
+        s = run("김은숙 작가의 드라마 중 로맨스가 아닌 것은?", plan(cond("WROTE", "김은숙"), without=[cond("HAS_GENRE", "로맨스")]))
+        self.assertEqual(self.nodes(s), ["Drama:더 글로리"])            # 로맨틱 코미디와 멜로도 로맨스다
+        s = run("박해영 드라마 중 로맨스가 아닌 것은?", plan(cond("WROTE", "박해영"), without=[cond("HAS_GENRE", "로맨스")]))
+        self.assertNotIn("Drama:나의 아저씨", self.nodes(s))             # 장르가 적히지 않아 확인할 수 없다
+
+    def test_only_something_to_rule_out(self):
+        s = run("공유가 안 나온 드라마는?", plan(without=[cond("ACTED_IN", "공유")]))
+        titles = {r[0] for r in s["everyone"]}
+        self.assertTrue({"시그널", "더 글로리"} <= titles and "쓸쓸하고 찬란하神 - 도깨비" not in titles)
+
+    def test_leaving_out_one_drama_or_person(self):
+        s = run("Kim Eun-sook dramas except Goblin", plan(cond("WROTE", "Kim Eun-sook"), without=[cond("WROTE", "Goblin", "same_as_drama")]))
+        self.assertEqual(s["total"], 12)
+        made = plan(cond("WORKED_WITH", "김은숙"), target="connected", job="actor", without=[cond("WORKED_WITH", "송혜교")])
+        s = run("송혜교 빼고 김은숙 작가와 두 번 이상 함께한 배우는?", made)
+        self.assertEqual((s["total"], "송혜교" in [r[0] for r in s["everyone"]]), (50, False))
+        made = plan(cond("SIMILAR", "김은숙", "works_of_writer"), target="writer", without=[cond("SIMILAR", "박지은")])
+        self.assertNotIn(run("김은숙 좋아해. 박지은 말고 다른 작가는?", made)["writer"], (None, "Person:박지은", "Person:김은숙"))
+
+    def test_unchecked_condition_is_not_called_a_match(self):
+        s = run("평점이 9점 이상인 김은숙 드라마는?", plan(cond("WROTE", "김은숙"), not_covered="평점 9점 이상"))
+        self.assertIn("(확인하지 못한 조건을 빼고 찾은 13편 중 3편입니다.", s["answer"])
+        self.assertNotIn("조건에 맞는", s["answer"])
 
     def test_long_question_is_cut(self):
         self.assertEqual(len(run("a" * 5000, GOBLIN)["question"]), agent.MAX_QUESTION)

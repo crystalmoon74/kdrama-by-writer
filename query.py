@@ -164,11 +164,23 @@ class GraphQuery:
                             lead = other
                         # 겹치는 것이 많을수록 높고, 개수가 같으면 드문 것이 겹칠 때 조금 더 높다
                         weight = 0.5 + 0.5 / math.log2(1 + max(self.degree[who, rel], 1))
-                        if cond["link"] == "direct" and who != cond["nodes"][0]:
+                        if cond.get("anyone"):
+                            weight = 1           # 뺄 조건만 있는 질문은 작가를 가리지 않는다
+                        elif cond["link"] == "direct" and who != cond["nodes"][0]:
                             weight /= 2          # 로맨스를 찾을 때 로맨틱 코미디는 절반만 친다
                         hits[drama].append((weight, [*lead, others[who]]))
             result = hits if result is None else {d: result[d] + hits[d] for d in result if d in hits}
         return result or {}
+
+    def ruled_out(self, without):
+        """'공유가 안 나온'처럼 빼 달라고 한 드라마. 그 관계가 자료에 아예 없는 드라마도 확인할 수 없으므로 뺀다."""
+        out = set()
+        for cond in without:
+            plan = {"target": "drama", "conditions": [cond]}
+            idx = self.index(self.collect(sorted(self.candidates), 1, self.needed(plan)) + self.collect(cond["nodes"], 2, self.needed(plan)))
+            out |= set(self.match_dramas(plan, idx)) | {n for n in cond["nodes"] if n.startswith("Drama:")}
+            out |= {d for d in self.candidates if not idx[cond["relation"]][d]}
+        return out
 
     @staticmethod
     def other_work(writers, rel, who, drama, idx):
@@ -240,7 +252,7 @@ class GraphQuery:
                     works[w][d] = credited[w]
         asked = [n for c in plan["conditions"] for n in c["nodes"]]
         liked = {d for n in asked if n in works for d in works[n]} | {d for d in asked if d.startswith("Drama:")}
-        skip = {w for w in works if w in asked or set(works[w]) & {d for d in asked if d.startswith("Drama:")}}
+        skip = {w for w in works if w in asked or w in plan.get("leave_out", []) or set(works[w]) & {d for d in asked if d.startswith("Drama:")}}
 
         def features(dramas):
             return Counter(f for d in dramas for rel in ("HAS_GENRE", "HAS_THEME") for f in idx[rel][d])

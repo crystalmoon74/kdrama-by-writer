@@ -14,7 +14,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0003434
+   "cost": 0.000397
   },
   {
    "picks": [],
@@ -30,7 +30,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0003484
+   "cost": 0.000397
   },
   {
    "picks": [],
@@ -46,7 +46,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0003434
+   "cost": 0.000397
   }
  ],
  "1-after-en": [
@@ -57,7 +57,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "Kim Eun-sook, who wrote Goblin, also wrote all three of these dramas. Secret Garden (시크릿 가든, 2010) is a romantic comedy and fantasy with themes including love across class and a man and woman who swap bodies. The Heirs (상속자들, 2013) is a romantic comedy and teen drama with themes including love across class, friendship and heirs. Lovers in Paris (파리의 연인, 2004), written with Kang Eun-jeong, is a romantic comedy with themes including love across class, secret of birth, love triangle and Cinderella story. (Showing 3 of 12 matching dramas.)",
+   "answer": "Kim Eun-sook, the writer of Goblin, also wrote Secret Garden (시크릿 가든), The Heirs (상속자들) and Lovers in Paris (파리의 연인). Secret Garden (2010) is a romantic comedy and fantasy drama whose themes include love across class and a man and woman who swap bodies. The Heirs (2013) is a romantic comedy and teen drama whose themes include love across class, friendship and heirs. Lovers in Paris (2004) is a romantic comedy whose themes include love across class, a secret of birth, a love triangle and a Cinderella story. (Showing 3 of 12 matching dramas. The full list is below.)",
    "paths": [
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → Secret Garden (시크릿 가든)",
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → The Heirs (상속자들)",
@@ -72,7 +72,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0007829
+   "cost": 0.0008742000000000001
   },
   {
    "picks": [
@@ -81,7 +81,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "Kim Eun-sook, who wrote Goblin, also wrote Secret Garden (2010), a romantic comedy and fantasy with themes including love across class and a man and woman who swap bodies. The Heirs (2013), a romantic comedy and teen drama about love across class and friendship, is another of her works. Lovers in Paris (2004), which she co-wrote with Kang Eun-jeong, is a romantic comedy with themes including love across class, a secret of birth, and a Cinderella story. (Showing 3 of 12 matching dramas.)",
+   "answer": "Kim Eun-sook, who wrote Goblin, is also credited as a writer on Secret Garden (시크릿 가든) from 2010, The Heirs (상속자들) from 2013, and Lovers in Paris (파리의 연인) from 2004. Secret Garden is labeled romantic comedy, romance and fantasy, with themes including love across class and personality swap. The Heirs is labeled romantic comedy and teen, with themes including love across class, friendship and heirs. Lovers in Paris is labeled romantic comedy, with themes including love across class, secret of birth, love triangle and Cinderella story, and it was co-written with Kang Eun-jeong. (Showing 3 of 12 matching dramas. The full list is below.)",
    "paths": [
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → Secret Garden (시크릿 가든)",
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → The Heirs (상속자들)",
@@ -96,7 +96,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0005249
+   "cost": 0.0010087
   },
   {
    "picks": [
@@ -105,7 +105,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "Kim Eun-sook, who wrote Goblin, also wrote Secret Garden (2010), The Heirs (2013), and Lovers in Paris (2004). Secret Garden (시크릿 가든) is labeled romantic comedy, romance, and fantasy, with themes including love across class and a man and woman who swap bodies. The Heirs (상속자들) is labeled romantic comedy and teen, with themes including friendship and heirs. Lovers in Paris (파리의 연인) is labeled romantic comedy, with themes including secret of birth, love triangle, and Cinderella story. (Showing 3 of 12 matching dramas.)",
+   "answer": "Kim Eun-sook, who wrote Goblin, also wrote the dramas below. Secret Garden (시크릿 가든) from 2010 is a romantic comedy and fantasy with themes of love across class and a personality swap. The Heirs (상속자들) from 2013 is a romantic comedy and teen drama with themes of love across class and friendship. Lovers in Paris (파리의 연인) from 2004 is a romantic comedy, co-written with Kang Eun-jeong, with themes of a secret of birth and a love triangle. (Showing 3 of 12 matching dramas. The full list is below.)",
    "paths": [
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → Secret Garden (시크릿 가든)",
     "Goblin (쓸쓸하고 찬란하神 - 도깨비) ← WROTE ← Kim Eun-sook → WROTE → The Heirs (상속자들)",
@@ -120,7 +120,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0007914
+   "cost": 0.0011207
   }
  ],
  "1-after-ko": [
@@ -131,7 +131,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "도깨비를 쓴 김은숙 작가의 다른 드라마로는 시크릿 가든, 상속자들, 파리의 연인을 추천합니다. 시크릿 가든(2010)은 로맨틱 코미디, 로맨스, 판타지 장르이며 신분 차이의 사랑과 인격의 교체 같은 주제를 다룹니다. 상속자들(2013)은 로맨틱 코미디와 하이틴 장르이고, 파리의 연인(2004)은 김은숙 작가와 강은정 작가가 함께 쓴 로맨틱 코미디로 출생의 비밀과 삼각관계가 주제로 들어 있습니다. 세 작품 모두 김은숙 작가가 집필에 참여했고, 도깨비도 같은 작가의 작품입니다. (조건에 맞는 12편 중 3편)",
+   "answer": "도깨비를 쓴 김은숙 작가의 다른 작품으로 《시크릿 가든》(2010), 《상속자들》(2013), 《파리의 연인》(2004)을 추천합니다. 세 작품 모두 김은숙이 집필했고, 도깨비도 같은 작가의 작품이라는 점이 공통된 이유입니다. 《시크릿 가든》은 로맨틱 코미디, 판타지 장르이며 신분 차이의 사랑과 몸이 바뀌는 남녀를 주제로 담고 있습니다. 《상속자들》은 로맨틱 코미디, 하이틴 장르이고 우정과 상속자가 주제이며, 《파리의 연인》은 로맨틱 코미디 장르로 출생의 비밀과 삼각관계를 주제로 합니다. (조건에 맞는 12편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 시크릿 가든",
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 상속자들",
@@ -146,7 +146,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0009296
+   "cost": 0.0009134
   },
   {
    "picks": [
@@ -155,7 +155,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "도깨비 작가 김은숙이 집필한 드라마로는 시크릿 가든(2010), 상속자들(2013), 파리의 연인(2004)이 있습니다. 세 작품 모두 김은숙이 집필했고, 도깨비도 김은숙의 작품입니다. 시크릿 가든은 로맨틱 코미디, 로맨스, 판타지 장르이며 주제로 신분 차이의 사랑과 몸이 바뀌는 남녀가 붙어 있습니다. 상속자들은 로맨틱 코미디와 하이틴 장르이고, 파리의 연인은 로맨틱 코미디 장르이며 주제로 출생의 비밀과 삼각관계가 붙어 있습니다. (조건에 맞는 12편 중 3편)",
+   "answer": "도깨비와 같은 김은숙 작가가 집필한 작품으로 《시크릿 가든》, 《상속자들》, 《파리의 연인》을 추천합니다. 세 작품 모두 김은숙 작가가 집필했다는 점에서 도깨비와 이어집니다. 《시크릿 가든》(2010)은 로맨틱 코미디, 로맨스, 판타지 장르이며 신분 차이의 사랑과 인격의 교체를 주제로 합니다. 《상속자들》(2013)은 로맨틱 코미디와 하이틴 장르이고, 《파리의 연인》(2004)은 로맨틱 코미디 장르로 출생의 비밀과 삼각관계를 주제로 합니다. (조건에 맞는 12편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 시크릿 가든",
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 상속자들",
@@ -167,10 +167,10 @@
     [
      "WROTE",
      "same_as_drama",
-     "Goblin"
+     "도깨비"
     ]
    ],
-   "cost": 0.0009311
+   "cost": 0.0011294
   },
   {
    "picks": [
@@ -179,7 +179,7 @@
     "Drama:파리의 연인"
    ],
    "total": 12,
-   "answer": "도깨비를 쓴 김은숙 작가가 집필한 다른 드라마로는 시크릿 가든, 상속자들, 파리의 연인이 있습니다. 시크릿 가든(2010)은 로맨틱 코미디, 로맨스, 판타지 장르이며 신분 차이의 사랑과 몸이 바뀌는 남녀 등을 주제로 합니다. 상속자들(2013)은 로맨틱 코미디와 하이틴 장르이며 우정과 상속자 등을 주제로 합니다. 파리의 연인(2004)은 로맨틱 코미디 장르이며 출생의 비밀과 삼각관계 등을 주제로 하고, 김은숙과 강은정이 함께 집필했습니다. (조건에 맞는 12편 중 3편)",
+   "answer": "도깨비를 쓴 김은숙 작가가 집필한 다른 드라마로는 《시크릿 가든》(2010), 《상속자들》(2013), 《파리의 연인》(2004)이 있습니다. 세 작품 모두 김은숙이 집필했고, 도깨비도 김은숙이 쓴 작품입니다. 장르는 《시크릿 가든》이 로맨틱 코미디, 로맨스, 판타지이고, 《상속자들》은 로맨틱 코미디와 하이틴, 《파리의 연인》은 로맨틱 코미디입니다. (조건에 맞는 12편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 시크릿 가든",
     "쓸쓸하고 찬란하神 - 도깨비 ← WROTE ← 김은숙 → WROTE → 상속자들",
@@ -194,7 +194,7 @@
      "Goblin"
     ]
    ],
-   "cost": 0.0008506
+   "cost": 0.0008544
   }
  ],
  "2-before-en": [
@@ -212,7 +212,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.00034619999999999996
+   "cost": 0.0004003
   },
   {
    "picks": [],
@@ -228,7 +228,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.00035119999999999997
+   "cost": 0.0004003
   },
   {
    "picks": [],
@@ -244,7 +244,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.00034619999999999996
+   "cost": 0.00040530000000000004
   }
  ],
  "2-after-en": [
@@ -260,7 +260,7 @@
     "Person:김우빈"
    ],
    "total": 51,
-   "answer": "Yoon Se-ah and Kim Ji-won each worked with Kim Eun-sook on 3 dramas, while Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin each worked with her on 2. (Showing 8 of 51.)",
+   "answer": "Kim Eun-sook has worked on three dramas each with Yoon Se-ah and Kim Ji-won, and on two dramas each with Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin. (Showing 8 of 51.)",
    "paths": [
     "Kim Eun-sook → WORKED_WITH → Yoon Se-ah",
     "Kim Eun-sook → WORKED_WITH → Song Hye-kyo",
@@ -280,7 +280,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.0007391
+   "cost": 0.0007959
   },
   {
    "picks": [
@@ -294,7 +294,7 @@
     "Person:김우빈"
    ],
    "total": 51,
-   "answer": "Kim Eun-sook has worked more than once with Yoon Se-ah and Kim Ji-won, who each appeared with her on three dramas, and with Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin, who each worked with her on two. (Showing 8 of 51.)",
+   "answer": "Yoon Se-ah and Kim Ji-won each worked with Kim Eun-sook on 3 dramas, while Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin each worked with her on 2. Among these, the data lists main cast roles for Yoon Se-ah in A Gentleman's Dignity and Lovers in Prague, and for Kim Ji-won only in Descendants of the Sun. (Showing 8 of 51.)",
    "paths": [
     "Kim Eun-sook → WORKED_WITH → Yoon Se-ah",
     "Kim Eun-sook → WORKED_WITH → Song Hye-kyo",
@@ -314,7 +314,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.0007451000000000001
+   "cost": 0.0009084
   },
   {
    "picks": [
@@ -328,7 +328,7 @@
     "Person:김우빈"
    ],
    "total": 51,
-   "answer": "Yoon Se-ah and Kim Ji-won have each worked with Kim Eun-sook on 3 dramas, and Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin have each worked with her on 2. Each of them appears in the main cast of at least one of those dramas. (Showing 8 of 51.)",
+   "answer": "Kim Eun-sook has worked with Yoon Se-ah and Kim Ji-won on 3 dramas each, and with Song Hye-kyo, Lee Min-ho, Kim Ha-neul, Kim Go-eun, Kim Jung-eun and Kim Woo-bin on 2 dramas each. The data lists the shared dramas for each actor. (Showing 8 of 51.)",
    "paths": [
     "Kim Eun-sook → WORKED_WITH → Yoon Se-ah",
     "Kim Eun-sook → WORKED_WITH → Song Hye-kyo",
@@ -348,7 +348,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.0007691
+   "cost": 0.0007959
   }
  ],
  "2-after-ko": [
@@ -364,41 +364,7 @@
     "Person:김우빈"
    ],
    "total": 51,
-   "answer": "김은숙 작가와 두 번 이상 함께한 배우는 윤세아(3편), 김지원(3편), 송혜교(2편), 이민호(2편), 김하늘(2편), 김고은(2편), 김정은(2편), 김우빈(2편)입니다. (전체 51명 중 8명)",
-   "paths": [
-    "김은숙 → WORKED_WITH → 윤세아",
-    "김은숙 → WORKED_WITH → 송혜교",
-    "김은숙 → WORKED_WITH → 이민호",
-    "김은숙 → WORKED_WITH → 김하늘",
-    "김은숙 → WORKED_WITH → 김고은",
-    "김은숙 → WORKED_WITH → 김정은",
-    "김은숙 → WORKED_WITH → 김지원",
-    "김은숙 → WORKED_WITH → 김우빈"
-   ],
-   "written_by": "model",
-   "problem": "",
-   "conditions": [
-    [
-     "WORKED_WITH",
-     "direct",
-     "김은숙"
-    ]
-   ],
-   "cost": 0.0007252000000000001
-  },
-  {
-   "picks": [
-    "Person:윤세아",
-    "Person:송혜교",
-    "Person:이민호",
-    "Person:김하늘",
-    "Person:김고은",
-    "Person:김정은",
-    "Person:김지원",
-    "Person:김우빈"
-   ],
-   "total": 51,
-   "answer": "김은숙 작가와 두 번 이상 함께한 배우는 윤세아와 김지원으로, 각각 3편씩 함께했습니다. 이어서 송혜교, 이민호, 김하늘, 김고은, 김정은, 김우빈이 각각 2편씩 함께했습니다. (전체 51명 중 8명)",
+   "answer": "김은숙 작가와 두 번 이상 함께한 배우는 윤세아와 김지원이 각각 3편으로 가장 많고, 송혜교, 이민호, 김하늘, 김고은, 김정은, 김우빈은 각각 2편씩입니다. 윤세아는 《시티홀》, 《신사의 품격》, 《프라하의 연인》에, 김지원은 《미스터 션샤인》, 《상속자들》, 《태양의 후예》에 출연했습니다. (전체 51명 중 8명)",
    "paths": [
     "김은숙 → WORKED_WITH → 윤세아",
     "김은숙 → WORKED_WITH → 송혜교",
@@ -418,7 +384,7 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.0006792
+   "cost": 0.000937
   },
   {
    "picks": [
@@ -432,7 +398,7 @@
     "Person:김우빈"
    ],
    "total": 51,
-   "answer": "김은숙 작가와 세 편에 함께한 배우는 윤세아와 김지원이고, 송혜교, 이민호, 김하늘, 김고은, 김정은, 김우빈은 각각 두 편씩 함께했습니다. (전체 51명 중 8명)",
+   "answer": "김은숙 작가와 세 편에서 함께한 배우는 윤세아와 김지원이고, 송혜교, 이민호, 김하늘, 김고은, 김정은, 김우빈은 각각 두 편에서 함께했습니다. (전체 51명 중 8명)",
    "paths": [
     "김은숙 → WORKED_WITH → 윤세아",
     "김은숙 → WORKED_WITH → 송혜교",
@@ -452,7 +418,41 @@
      "Kim Eun-sook"
     ]
    ],
-   "cost": 0.0006801999999999999
+   "cost": 0.0007490000000000001
+  },
+  {
+   "picks": [
+    "Person:윤세아",
+    "Person:송혜교",
+    "Person:이민호",
+    "Person:김하늘",
+    "Person:김고은",
+    "Person:김정은",
+    "Person:김지원",
+    "Person:김우빈"
+   ],
+   "total": 51,
+   "answer": "김은숙 작가와 두 번 이상 함께한 배우는 윤세아, 송혜교, 이민호, 김하늘, 김고은, 김정은, 김지원, 김우빈입니다. 윤세아와 김지원은 각각 3편, 송혜교, 이민호, 김하늘, 김고은, 김정은, 김우빈은 각각 2편으로 함께했습니다. (전체 51명 중 8명)",
+   "paths": [
+    "김은숙 → WORKED_WITH → 윤세아",
+    "김은숙 → WORKED_WITH → 송혜교",
+    "김은숙 → WORKED_WITH → 이민호",
+    "김은숙 → WORKED_WITH → 김하늘",
+    "김은숙 → WORKED_WITH → 김고은",
+    "김은숙 → WORKED_WITH → 김정은",
+    "김은숙 → WORKED_WITH → 김지원",
+    "김은숙 → WORKED_WITH → 김우빈"
+   ],
+   "written_by": "model",
+   "problem": "",
+   "conditions": [
+    [
+     "WORKED_WITH",
+     "direct",
+     "Kim Eun-sook"
+    ]
+   ],
+   "cost": 0.0008085
   }
  ],
  "3-before-en": [
@@ -475,7 +475,7 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.0003663
+   "cost": 0.00041990000000000007
   },
   {
    "picks": [],
@@ -496,7 +496,7 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.0003663
+   "cost": 0.00041990000000000007
   },
   {
    "picks": [],
@@ -517,7 +517,7 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.0003733
+   "cost": 0.00041990000000000007
   }
  ],
  "3-after-en": [
@@ -526,7 +526,7 @@
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "Signal (시그널) from 2016 answers your question. Kim Eun-hee wrote it, and its director Kim Won-seok also directed My Mister (나의 아저씨), which Park Hae-young wrote. Its genres are crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
+   "answer": "Signal (시그널), from 2016, answers the question: Kim Eun-hee wrote it, and its director Kim Won-seok also directed My Mister (나의 아저씨), which was written by Park Hae-young. Its genres are crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
    "paths": [
     "Kim Eun-hee → WROTE → Signal (시그널)"
    ],
@@ -544,14 +544,14 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.0004980000000000001
+   "cost": 0.0005548
   },
   {
    "picks": [
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "Signal (시그널) from 2016 answers the question. Kim Eun-hee wrote it, and its director Kim Won-seok also directed My Mister (나의 아저씨), which Park Hae-young wrote. Its genres are crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
+   "answer": "Signal (시그널) from 2016 answers the question. Kim Eun-hee wrote it, and its director Kim Won-seok also directed My Mister (나의 아저씨), which was written by Park Hae-young. Its genres are crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
    "paths": [
     "Kim Eun-hee → WROTE → Signal (시그널)"
    ],
@@ -569,14 +569,14 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.0004980000000000001
+   "cost": 0.0005548
   },
   {
    "picks": [
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "Signal (2016) is the drama Kim Eun-hee wrote alongside a director who also worked on Park Hae-young's dramas. Kim Won-seok directed both Signal and My Mister, which Park Hae-young wrote. Its genres include crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
+   "answer": "Signal (시그널), from 2016, is the answer. Kim Eun-hee wrote it, and its director Kim Won-seok also directed My Mister (나의 아저씨), which Park Hae-young wrote. Its genres are crime, mystery, thriller and sci-fi, and its themes include time slip, cold cases, walkie-talkie and serial murder.",
    "paths": [
     "Kim Eun-hee → WROTE → Signal (시그널)"
    ],
@@ -594,7 +594,7 @@
      "Kim Eun-hee"
     ]
    ],
-   "cost": 0.000501
+   "cost": 0.0005548
   }
  ],
  "3-after-ko": [
@@ -603,7 +603,7 @@
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "박해영 작가의 드라마 나의 아저씨를 연출한 김원석 감독이 김은희 작가와 함께 만든 작품은 시그널입니다. 2016년작으로, 김은희 작가가 집필하고 김원석 감독이 연출했습니다. 장르는 범죄, 미스터리, 스릴러, SF이며, 주제로는 타임 슬립, 미제 사건, 무전기, 연쇄살인이 꼽힙니다.",
+   "answer": "박해영 작가 작품을 연출한 김원석 감독이 김은희 작가와 함께 만든 드라마는 《시그널》(2016)입니다. 김은희 작가가 집필했고 김원석 감독이 연출했으며, 김원석 감독은 박해영 작가의 작품인 《나의 아저씨》도 연출했습니다. 장르는 범죄, 미스터리, 스릴러, SF이고 주제 라벨로는 타임 슬립, 미제 사건, 무전기, 연쇄살인이 있습니다.",
    "paths": [
     "김은희 → WROTE → 시그널"
    ],
@@ -621,14 +621,14 @@
      "김은희"
     ]
    ],
-   "cost": 0.000724
+   "cost": 0.0008483
   },
   {
    "picks": [
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "박해영 작가의 작품 나의 아저씨를 연출한 김원석 감독이 김은희 작가와 만든 드라마는 시그널입니다. 시그널은 2016년 작품으로, 김은희 작가가 집필하고 김원석 감독이 연출했습니다. 장르는 범죄, 미스터리, 스릴러, SF이며 주요 테마로 타임 슬립, 미제 사건, 무전기, 연쇄살인이 있습니다.",
+   "answer": "박해영 작가의 드라마 《나의 아저씨》를 연출한 김원석 감독이 김은희 작가와 함께 만든 작품은 2016년작 《시그널》입니다. 《시그널》은 김은희 작가가 집필하고 김원석 감독이 연출했습니다. 장르는 범죄, 미스터리, 스릴러, SF이며, 주제로는 타임 슬립, 미제 사건, 무전기, 연쇄살인이 꼽힙니다.",
    "paths": [
     "김은희 → WROTE → 시그널"
    ],
@@ -646,14 +646,14 @@
      "김은희"
     ]
    ],
-   "cost": 0.0007325000000000001
+   "cost": 0.0008113
   },
   {
    "picks": [
     "Drama:시그널"
    ],
    "total": 1,
-   "answer": "박해영 작가의 드라마 <나의 아저씨>를 연출한 김원석 감독이 김은희 작가와 함께 만든 작품은 2016년 <시그널>입니다. 이 드라마는 타임 슬립, 미제 사건, 무전기, 연쇄살인 등을 주요 테마로 하는 범죄, 미스터리, 스릴러, SF 장르의 작품입니다.",
+   "answer": "김원석 감독이 박해영 작가의 《나의 아저씨》를 연출했고, 김은희 작가와 함께 만든 드라마는 《시그널》입니다. 《시그널》은 2016년작으로, 김은희 작가가 집필하고 김원석 감독이 연출했습니다. 장르 라벨은 범죄, 미스터리, 스릴러, SF이며 주제 라벨로는 타임 슬립, 미제 사건, 무전기, 연쇄살인이 있습니다.",
    "paths": [
     "김은희 → WROTE → 시그널"
    ],
@@ -671,7 +671,7 @@
      "김은희"
     ]
    ],
-   "cost": 0.000503
+   "cost": 0.0008523000000000001
   }
  ],
  "4-before-en": [
@@ -694,7 +694,7 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.00036340000000000005
+   "cost": 0.0004245
   },
   {
    "picks": [],
@@ -715,7 +715,7 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.00036340000000000005
+   "cost": 0.0004245
   },
   {
    "picks": [],
@@ -736,7 +736,7 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.00036340000000000005
+   "cost": 0.0004245
   }
  ],
  "4-after-en": [
@@ -745,7 +745,7 @@
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, is the Kim Eun-sook drama that stars Gong Yoo. Its genres include fantasy, romance, romantic comedy and comedy, and its themes include goblins, grim reaper, reincarnation and ghosts.",
+   "answer": "Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, is the Kim Eun-sook drama that stars Gong Yoo, as the data confirms he acted in it and Kim Eun-sook wrote it. Its genres are listed as fantasy, romance, romantic comedy and comedy, and its themes include goblins, the grim reaper, reincarnation and ghosts.",
    "paths": [
     "Gong Yoo → ACTED_IN → Goblin (쓸쓸하고 찬란하神 - 도깨비)"
    ],
@@ -763,14 +763,14 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.0004887
+   "cost": 0.000568
   },
   {
    "picks": [
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "The drama that matches is Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, written by Kim Eun-sook with Gong Yoo in its cast. Its genres include fantasy, romance, romantic comedy and comedy, and its themes include goblins, grim reaper, reincarnation and ghosts.",
+   "answer": "Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, is the Kim Eun-sook drama that stars Gong Yoo. Its genres are fantasy, romance, romantic comedy and comedy, and its themes include goblins, the grim reaper, reincarnation and ghosts.",
    "paths": [
     "Gong Yoo → ACTED_IN → Goblin (쓸쓸하고 찬란하神 - 도깨비)"
    ],
@@ -788,14 +788,14 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.0004922
+   "cost": 0.0005465000000000001
   },
   {
    "picks": [
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, is the Kim Eun-sook drama that stars Gong Yoo. Its genres include fantasy, romance, romantic comedy and comedy, and its themes include goblins, the grim reaper, reincarnation and ghosts.",
+   "answer": "Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, is the Kim Eun-sook drama that stars Gong Yoo, as the data confirms he acted in it and Kim Eun-sook wrote it. Its genres are listed as fantasy, romance, romantic comedy and comedy, and its themes include goblins, the grim reaper, reincarnation and ghosts.",
    "paths": [
     "Gong Yoo → ACTED_IN → Goblin (쓸쓸하고 찬란하神 - 도깨비)"
    ],
@@ -813,7 +813,7 @@
      "Gong Yoo"
     ]
    ],
-   "cost": 0.0004892
+   "cost": 0.0005610000000000001
   }
  ],
  "4-after-ko": [
@@ -822,7 +822,7 @@
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "공유가 출연하고 김은숙 작가가 집필한 드라마는 2016년작 쓸쓸하고 찬란하神 - 도깨비입니다. 공유는 이 작품에서 김신 역을 맡았습니다. 장르는 판타지, 로맨스, 로맨틱 코미디, 코미디이며 도깨비, 저승사자, 환생, 유령 같은 주제를 다룹니다.",
+   "answer": "공유가 출연하고 김은숙 작가가 집필한 드라마는 2016년작 《쓸쓸하고 찬란하神 - 도깨비》입니다. 공유는 이 작품에서 김신 역을 맡았고, 장르는 판타지, 로맨스, 로맨틱 코미디, 코미디이며 주요 테마로는 도깨비, 저승사자, 환생, 유령이 있습니다.",
    "paths": [
     "공유 → ACTED_IN → 쓸쓸하고 찬란하神 - 도깨비"
    ],
@@ -830,24 +830,24 @@
    "problem": "",
    "conditions": [
     [
-     "ACTED_IN",
-     "direct",
-     "공유"
-    ],
-    [
      "WROTE",
      "direct",
      "김은숙"
+    ],
+    [
+     "ACTED_IN",
+     "direct",
+     "공유"
     ]
    ],
-   "cost": 0.0005014
+   "cost": 0.0005612
   },
   {
    "picks": [
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "공유가 출연하고 김은숙이 집필한 드라마는 2016년작 쓸쓸하고 찬란하神 - 도깨비입니다. 판타지와 로맨스, 로맨틱 코미디, 코미디 장르로 분류되며 주요 주제어는 도깨비, 저승사자, 환생, 유령입니다. 공유는 이 작품에서 김신 역으로 나옵니다.",
+   "answer": "공유가 출연하고 김은숙이 집필한 드라마는 2016년작 《쓸쓸하고 찬란하神 - 도깨비》입니다. 공유는 이 작품에서 김신 역을 맡았고, 장르는 판타지, 로맨스, 로맨틱 코미디, 코미디이며 주요 소재로는 도깨비, 저승사자, 환생, 유령이 있습니다.",
    "paths": [
     "공유 → ACTED_IN → 쓸쓸하고 찬란하神 - 도깨비"
    ],
@@ -865,14 +865,14 @@
      "공유"
     ]
    ],
-   "cost": 0.0006299000000000001
+   "cost": 0.0005597
   },
   {
    "picks": [
     "Drama:쓸쓸하고 찬란하神 - 도깨비"
    ],
    "total": 1,
-   "answer": "공유가 출연하고 김은숙 작가가 집필한 드라마는 2016년작 쓸쓸하고 찬란하神 - 도깨비입니다. 공유는 이 작품에서 김신 역을 맡았습니다. 장르는 판타지, 로맨스, 로맨틱 코미디, 코미디이며 도깨비, 저승사자, 환생, 유령 같은 소재를 다룹니다.",
+   "answer": "《쓸쓸하고 찬란하神 - 도깨비》가 공유가 출연하고 김은숙 작가가 집필한 드라마입니다. 2016년작으로, 공유가 김신 역을 맡았습니다. 장르는 판타지, 로맨스, 로맨틱 코미디, 코미디이며 주요 소재로는 도깨비, 저승사자, 환생, 유령이 있습니다.",
    "paths": [
     "공유 → ACTED_IN → 쓸쓸하고 찬란하神 - 도깨비"
    ],
@@ -890,7 +890,7 @@
      "공유"
     ]
    ],
-   "cost": 0.0006469000000000001
+   "cost": 0.0005672
   }
  ],
  "5-before-en": [
@@ -899,7 +899,7 @@
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The director of Signal, Kim Won-seok, also directed My Mister (2018). The site's data shows only this one other drama by him, and it is listed as directed by Kim Won-seok alongside Signal.",
+   "answer": "Kim Won-seok, the director of Signal, also directed My Mister (2018). The data lists My Mister as the only other drama by him that it covers, so no other titles can be named from this result.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -912,14 +912,14 @@
      "Signal"
     ]
    ],
-   "cost": 0.000433
+   "cost": 0.00048680000000000007
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The director of Signal, Kim Won-seok, also directed My Mister (2018), which is the one other drama in the results. The data notes that Kim Won-seok directed both Signal and My Mister, and no further titles were found for him.",
+   "answer": "My Mister (나의 아저씨, 2018) is the drama the data lists as also directed by Kim Won-seok, who directed Signal (시그널). The data lists no other dramas by him.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -932,14 +932,14 @@
      "Signal"
     ]
    ],
-   "cost": 0.00043650000000000004
+   "cost": 0.0004928
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The director of Signal, Kim Won-seok, also directed My Mister (2018), which is the one other drama in our results. Our records show him as the director of both Signal and My Mister, and no other titles were found for him here.",
+   "answer": "The data lists one other drama by the director of Signal, Kim Won-seok: My Mister (나의 아저씨), from 2018. The record shows that Kim Won-seok directed both Signal and My Mister, and no other titles are listed for him.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -952,7 +952,7 @@
      "Signal"
     ]
    ],
-   "cost": 0.00043400000000000003
+   "cost": 0.0005013000000000001
   }
  ],
  "5-after-en": [
@@ -961,7 +961,7 @@
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The director of Signal, Kim Won-seok, also directed My Mister (2018), written by Park Hae-young. That is the only other drama in the results for him.",
+   "answer": "Kim Won-seok, the director of Signal, also directed My Mister (2018), which was written by Park Hae-young. The data lists no other dramas by him.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok (director) → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -974,14 +974,14 @@
      "Signal"
     ]
    ],
-   "cost": 0.0004318000000000001
+   "cost": 0.0004841
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The one other drama in the results by the director of Signal is My Mister (나의 아저씨), from 2018, which Kim Won-seok also directed. The list does not show any further dramas from him.",
+   "answer": "The data lists one other drama by Kim Won-seok, the director of Signal: My Mister (2018), which is credited to writer Park Hae-young. The only link given is that Kim Won-seok directed both Signal and My Mister.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok (director) → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -994,14 +994,14 @@
      "Signal"
     ]
    ],
-   "cost": 0.0004318000000000001
+   "cost": 0.0004956
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "The director of Signal, Kim Won-seok, also directed My Mister (2018), which was written by Park Hae-young. It is the only other drama in the results for this question.",
+   "answer": "The only other drama the data lists for Kim Won-seok, the director of Signal, is My Mister (나의 아저씨), from 2018. The data shows that Kim Won-seok directed both Signal and My Mister.",
    "paths": [
     "Signal (시그널) ← DIRECTED ← Kim Won-seok (director) → DIRECTED → My Mister (나의 아저씨)"
    ],
@@ -1014,7 +1014,7 @@
      "Signal"
     ]
    ],
-   "cost": 0.00042830000000000006
+   "cost": 0.0004936000000000001
   }
  ],
  "5-after-ko": [
@@ -1023,7 +1023,7 @@
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "나의 아저씨(2018)는 시그널과 같은 연출가 김원석이 연출한 드라마입니다. 두 작품을 함께 연출한 사람이 김원석이라는 점이 이 추천의 근거입니다.",
+   "answer": "《나의 아저씨》(2018)는 시그널과 같은 연출가인 김원석이 연출한 작품입니다. 데이터에 따르면 두 작품 모두 김원석이 연출을 맡았습니다.",
    "paths": [
     "시그널 ← DIRECTED ← 김원석 (연출가) → DIRECTED → 나의 아저씨"
    ],
@@ -1036,14 +1036,14 @@
      "시그널"
     ]
    ],
-   "cost": 0.00044310000000000004
+   "cost": 0.0005004
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "나의 아저씨(2018)는 시그널과 같은 연출가 김원석이 연출한 드라마입니다. 두 작품 모두 김원석이 연출을 맡았다는 점이 확인됩니다.",
+   "answer": "《나의 아저씨》(2018)는 시그널과 같은 연출가인 김원석이 연출한 작품입니다. 데이터에는 이 작품이 김원석 연출로 기록되어 있으며, 시그널도 같은 인물이 연출한 것으로 나와 있습니다.",
    "paths": [
     "시그널 ← DIRECTED ← 김원석 (연출가) → DIRECTED → 나의 아저씨"
    ],
@@ -1056,14 +1056,14 @@
      "시그널"
     ]
    ],
-   "cost": 0.0004401
+   "cost": 0.0005129
   },
   {
    "picks": [
     "Drama:나의 아저씨"
    ],
    "total": 1,
-   "answer": "나의 아저씨(2018)는 시그널과 같은 연출가 김원석이 연출한 드라마입니다. 두 작품 모두 김원석이 연출을 맡았다는 점이 확인됩니다.",
+   "answer": "《나의 아저씨》는 2018년 작품으로, 시그널과 같은 김원석 연출가가 연출했습니다. 이 작품의 장르나 주제 정보는 입력 데이터에 없으므로 더 자세히 말씀드리기 어렵습니다.",
    "paths": [
     "시그널 ← DIRECTED ← 김원석 (연출가) → DIRECTED → 나의 아저씨"
    ],
@@ -1076,7 +1076,7 @@
      "시그널"
     ]
    ],
-   "cost": 0.0004401
+   "cost": 0.0005099000000000001
   }
  ],
  "6-before-en": [
@@ -1087,7 +1087,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Kim Ji-won has also been in The Heirs (2013), a romantic comedy with teen elements whose themes include love across class and friendship. She also appears in Queen of Tears (2024), a romantic comedy with family and workplace elements that explores married couples and chaebol families. Descendants of the Sun (2016) is another drama of hers, with romance, military and action labels and themes of soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas.)",
+   "answer": "Kim Ji-won's other credits in the data include The Heirs (2013), Queen of Tears (2024) and Descendants of the Sun (2016). The Heirs is listed with the genres romantic comedy and teen, and its themes include love across class and friendship. Queen of Tears is labeled romantic comedy, family and workplace, with themes of married couples and chaebol families. Descendants of the Sun is labeled romance, military and action, with themes of soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1102,7 +1102,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0005054
+   "cost": 0.0005737000000000001
   },
   {
    "picks": [
@@ -1111,7 +1111,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Kim Ji-won's other dramas on this site include The Heirs (2013), a romantic comedy with themes of love across class and friendship, followed by Descendants of the Sun (2016), a romance with military and medical volunteering themes, and Queen of Tears (2024), a romantic comedy with family and chaebol family themes. (Showing 3 of 4 matching dramas.)",
+   "answer": "Kim Ji-won's other dramas in the data are The Heirs (2013), Descendants of the Sun (2016), and Queen of Tears (2024). The Heirs is listed with the genres romantic comedy and teen, and themes including love across class and friendship. Descendants of the Sun is listed with the genres romance, human melodrama, military and action, and themes including soldiers and doctors. Queen of Tears is listed with the genres romantic comedy, family, workplace and human drama, and themes including married couples and chaebol families. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1126,7 +1126,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0004884
+   "cost": 0.0005782000000000001
   },
   {
    "picks": [
@@ -1135,7 +1135,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Kim Ji-won's other credits in the data include The Heirs (2013), a romantic comedy and teen drama with themes of love across class, friendship and heirs, Queen of Tears (2024), a romantic comedy and family drama with themes of married couples, chaebol families and love, and Descendants of the Sun (2016), a romance and military drama with themes of soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas.)",
+   "answer": "Kim Ji-won's other dramas in the data are The Heirs (2013), Descendants of the Sun (2016) and Queen of Tears (2024). The Heirs is listed under romantic comedy and teen, with themes including love across class and friendship. Descendants of the Sun is listed under romance, military and action, with themes including soldiers, doctors and medical volunteering. Queen of Tears is listed under romantic comedy, family and workplace, with themes including married couples and chaebol families. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1150,7 +1150,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0005014
+   "cost": 0.0005722
   }
  ],
  "6-after-en": [
@@ -1161,7 +1161,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Besides My Liberation Notes, Kim Ji-won has also acted in The Heirs (상속자들), a 2013 drama tagged as a romantic comedy and teen drama, with themes of love across class and friendship. Queen of Tears (눈물의 여왕) from 2024 is labeled a romantic comedy and family drama, with themes including married couples and chaebol families. Descendants of the Sun (태양의 후예) from 2016 is labeled romance and military, with themes including soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas.)",
+   "answer": "Besides My Liberation Notes, the data lists these dramas because Kim Ji-won acted in them. The Heirs (상속자들) from 2013 is labeled romantic comedy and teen, with themes including love across class and friendship. Queen of Tears (눈물의 여왕) from 2024 is labeled romantic comedy, family, workplace and human drama, with themes including married couples and chaebol families. Descendants of the Sun (태양의 후예) from 2016 is labeled romance, human melodrama, military and action, with themes including soldiers, doctors, disaster and medical volunteering. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1176,7 +1176,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0008706
+   "cost": 0.0009104
   },
   {
    "picks": [
@@ -1185,7 +1185,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Kim Ji-won has also acted in The Heirs (상속자들), a 2013 romantic comedy and teen drama with themes of love across class and friendship. Her other listed dramas are Queen of Tears (눈물의 여왕), a 2024 romantic comedy and family drama with themes of married couples and chaebol families, and Descendants of the Sun (태양의 후예), a 2016 romance and military drama with themes of soldiers and doctors. Each is listed because Kim Ji-won acted in it. (Showing 3 of 4 matching dramas.)",
+   "answer": "Kim Ji-won has also acted in The Heirs (상속자들) from 2013, Descendants of the Sun (태양의 후예) from 2016, and Queen of Tears (눈물의 여왕) from 2024. The data lists each one because Kim Ji-won acted in it. The Heirs is tagged as a romantic comedy and teen drama with themes of love across class and friendship, Descendants of the Sun as romance and military with themes of soldiers, doctors and medical volunteering, and Queen of Tears as a romantic comedy and family drama with themes of married couples and chaebol families. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1200,7 +1200,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0008196
+   "cost": 0.0008279
   },
   {
    "picks": [
@@ -1209,7 +1209,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "Kim Ji-won has also acted in The Heirs (상속자들), Queen of Tears (눈물의 여왕), and Descendants of the Sun (태양의 후예). The Heirs (2013) is a romantic comedy with themes of love across class and friendship. Queen of Tears (2024) is a romantic comedy and family drama with themes of married couples and chaebol families. Descendants of the Sun (2016) is a romance with themes of soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas.)",
+   "answer": "Besides My Liberation Notes, the data lists Kim Ji-won as an actor in The Heirs (상속자들, 2013), Queen of Tears (눈물의 여왕, 2024), and Descendants of the Sun (태양의 후예, 2016). The Heirs is labeled a romantic comedy and teen drama with themes of love across class and friendship. Queen of Tears is labeled a romantic comedy and family drama with themes of married couples and chaebol families, and Descendants of the Sun is labeled a romance and military drama with themes that include soldiers, doctors and medical volunteering. (Showing 3 of 4 matching dramas. The full list is below.)",
    "paths": [
     "Kim Ji-won → ACTED_IN → The Heirs (상속자들)",
     "Kim Ji-won → ACTED_IN → Queen of Tears (눈물의 여왕)",
@@ -1224,7 +1224,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0008196
+   "cost": 0.0008209000000000001
   }
  ],
  "6-after-ko": [
@@ -1235,7 +1235,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "김지원이 출연한 다른 드라마로는 상속자들, 눈물의 여왕, 태양의 후예가 있습니다. 상속자들(2013)에서 김지원은 유라헬 역을 맡았고, 로맨틱 코미디와 하이틴 장르에 신분 차이의 사랑, 우정, 상속자 등의 주제가 담겨 있습니다. 눈물의 여왕(2024)에서는 홍해인 역을 맡았으며, 로맨틱 코미디, 가족, 오피스, 휴먼 장르에 부부, 재벌, 사랑이 주제로 들어 있습니다. 태양의 후예(2016)에서는 윤명주 역을 맡았으며, 로맨스, 휴먼 멜로, 군사, 액션 장르에 군인, 의사, 재난, 의료봉사 등의 주제가 담겨 있습니다. (조건에 맞는 4편 중 3편)",
+   "answer": "김지원이 출연한 다른 드라마는 《상속자들》, 《눈물의 여왕》, 《태양의 후예》입니다. 《상속자들》(2013)에서 김지원은 유라헬 역을 맡았고, 장르는 로맨틱 코미디와 하이틴입니다. 《눈물의 여왕》(2024)에서 김지원은 홍해인 역을 맡았고, 장르는 로맨틱 코미디, 가족, 오피스, 휴먼입니다. 《태양의 후예》(2016)에서 김지원은 윤명주 역을 맡았습니다. (조건에 맞는 4편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "김지원 → ACTED_IN → 상속자들",
     "김지원 → ACTED_IN → 눈물의 여왕",
@@ -1250,7 +1250,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0008995
+   "cost": 0.0008403
   },
   {
    "picks": [
@@ -1259,7 +1259,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "김지원이 출연한 다른 드라마로는 상속자들, 눈물의 여왕, 태양의 후예가 있습니다. 상속자들(2013)에서는 유라헬 역으로 출연했고, 장르는 로맨틱 코미디와 하이틴이며 주제로 신분 차이의 사랑과 우정이 꼽힙니다. 눈물의 여왕(2024)에서는 홍해인 역을 맡았고, 로맨틱 코미디와 가족, 오피스, 휴먼 장르에 부부, 재벌, 사랑이 주제로 붙어 있습니다. 태양의 후예(2016)에서는 윤명주 역으로 출연했으며, 로맨스, 휴먼 멜로, 군사, 액션 장르에 군인, 의사, 재난, 의료봉사가 주제로 나옵니다. (조건에 맞는 4편 중 3편)",
+   "answer": "김지원이 출연한 다른 작품은 《상속자들》, 《눈물의 여왕》, 《태양의 후예》입니다. 《상속자들》(2013)에서 김지원은 유라헬 역을 맡았고, 장르는 로맨틱 코미디와 하이틴이며 주제 태그는 신분 차이의 사랑, 우정, 상속자입니다. 《눈물의 여왕》(2024)에서는 홍해인 역으로 출연했고, 장르는 로맨틱 코미디, 가족, 오피스, 휴먼이며 주제 태그는 부부, 재벌, 사랑입니다. 《태양의 후예》(2016)에서는 윤명주 역을 맡았고, 장르는 로맨스, 휴먼 멜로, 군사, 액션이며 주제 태그는 군인, 의사, 재난, 의료봉사입니다. (조건에 맞는 4편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "김지원 → ACTED_IN → 상속자들",
     "김지원 → ACTED_IN → 눈물의 여왕",
@@ -1274,7 +1274,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0008445
+   "cost": 0.0009468
   },
   {
    "picks": [
@@ -1283,7 +1283,7 @@
     "Drama:태양의 후예"
    ],
    "total": 4,
-   "answer": "김지원이 출연한 다른 드라마로는 상속자들, 눈물의 여왕, 태양의 후예가 있습니다. 상속자들(2013)에서는 유라헬 역으로 출연했고, 장르는 로맨틱 코미디와 하이틴입니다. 눈물의 여왕(2024)에서는 홍해인 역을 맡았으며, 로맨틱 코미디, 가족, 오피스, 휴먼 장르로 분류됩니다. 태양의 후예(2016)에서는 윤명주 역으로 출연했습니다. (조건에 맞는 4편 중 3편)",
+   "answer": "김지원이 출연한 다른 드라마는 《상속자들》, 《눈물의 여왕》, 《태양의 후예》입니다. 《상속자들》은 2013년 작으로 김지원이 유라헬 역으로 출연했고, 로맨틱 코미디와 하이틴 장르에 신분 차이의 사랑, 우정이 주제로 꼽힙니다. 《눈물의 여왕》은 2024년 작으로 김지원이 홍해인 역을 맡았으며, 로맨틱 코미디, 가족, 오피스 장르에 부부, 재벌, 사랑이 주제로 꼽힙니다. 《태양의 후예》는 2016년 작으로 김지원이 윤명주 역으로 출연했고, 로맨스, 휴먼 멜로, 군사, 액션 장르에 군인, 의사, 재난, 의료봉사가 주제로 꼽힙니다. (조건에 맞는 4편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "김지원 → ACTED_IN → 상속자들",
     "김지원 → ACTED_IN → 눈물의 여왕",
@@ -1298,7 +1298,7 @@
      "Kim Ji-won"
     ]
    ],
-   "cost": 0.0007745
+   "cost": 0.0009473000000000001
   }
  ],
  "7-before-en": [
@@ -1309,7 +1309,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden (시크릿 가든) from 2010, Goblin (쓸쓸하고 찬란하神 - 도깨비) from 2016, and Signal (시그널) from 2016 all share a genre with My Love from the Star. Secret Garden and Goblin both share its Fantasy, Romance and Romantic comedy genres, and Secret Garden's themes include love across class and a personality swap. Goblin's themes include goblins, grim reaper, reincarnation and ghosts. Signal shares its Sci-fi genre, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Secret Garden (시크릿 가든), Goblin (쓸쓸하고 찬란하神 - 도깨비) and Signal (시그널) each share a genre with My Love from the Star. Secret Garden (2010) and Goblin (2016) both share its Fantasy, Romance and Romantic comedy genres, and Goblin's themes include goblins, grim reapers, reincarnation and ghosts. Signal (2016) shares its Sci-fi and Fantasy genres, and its themes include time slip, cold cases, a walkie-talkie and serial murder. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1324,7 +1324,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0008229
+   "cost": 0.0009572000000000001
   },
   {
    "picks": [
@@ -1333,7 +1333,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden (시크릿 가든, 2010) and Goblin (쓸쓸하고 찬란하神 - 도깨비, 2016) both share the Fantasy, Romance and Romantic comedy genres with My Love from the Star (별에서 온 그대). Signal (시그널, 2016) shares its Sci-fi and Fantasy genres, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Each of these three dramas shares at least one genre with My Love from the Star (별에서 온 그대). Secret Garden (시크릿 가든), from 2010, shares Romantic comedy, Romance and Fantasy, and its themes include love across class and a personality swap. Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, shares Fantasy, Romance and Romantic comedy, and its themes include goblins and reincarnation. Signal (시그널), also from 2016, shares Sci-fi, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1348,7 +1348,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0009149000000000001
+   "cost": 0.0009697
   },
   {
    "picks": [
@@ -1357,7 +1357,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden (시크릿 가든) from 2010, Goblin (쓸쓸하고 찬란하神 - 도깨비) from 2016, and Signal (시그널) from 2016 all share a genre with My Love from the Star (별에서 온 그대). Secret Garden and Goblin both share its Fantasy, Romance, and Romantic comedy genres, and Secret Garden's themes include love across class and a personality swap. Goblin's themes include goblins, the grim reaper, reincarnation, and ghosts. Signal shares its Sci-fi genre, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Three dramas share a genre with My Love from the Star, and all three share Fantasy. Secret Garden (시크릿 가든), from 2010, also shares Romance and Romantic comedy, and its themes include love across class and a personality swap. Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, shares the same Romance and Romantic comedy genres, and its themes include goblins, the grim reaper and reincarnation. Signal (시그널), also from 2016, shares the Sci-fi genre, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1372,7 +1372,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0008939
+   "cost": 0.0009022
   }
  ],
  "7-after-en": [
@@ -1383,7 +1383,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden (시크릿 가든), from 2010, shares the genres Fantasy, Romance and Romantic comedy with My Love from the Star. Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, shares the same three genres. Signal (시그널), also from 2016, shares Sci-fi and Fantasy with My Love from the Star, and its themes are time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Secret Garden (시크릿 가든) (2010) and Goblin (쓸쓸하고 찬란하神 - 도깨비) (2016) both share the Fantasy, Romance and Romantic comedy genres with My Love from the Star. Secret Garden (시크릿 가든) has the themes love across class and a personality swap, and Goblin (쓸쓸하고 찬란하神 - 도깨비) has the themes goblins, grim reaper, reincarnation and ghosts, with Comedy also listed as a genre. Signal (시그널) (2016) shares the Sci-fi and Fantasy genres with My Love from the Star, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1398,7 +1398,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0009404999999999999
+   "cost": 0.0010588
   },
   {
    "picks": [
@@ -1407,7 +1407,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden (시크릿 가든), from 2010, and Goblin (쓸쓸하고 찬란하神 - 도깨비), from 2016, both share the Fantasy, Romance and Romantic comedy genres with My Love from the Star. Secret Garden's themes include love across class and a personality swap, while Goblin's include goblins, grim reaper, reincarnation and ghosts. Signal (시그널), from 2016, shares the Sci-fi and Fantasy genres with My Love from the Star, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Secret Garden (시크릿 가든), Goblin (쓸쓸하고 찬란하神 - 도깨비) and Signal (시그널) all share a genre with My Love from the Star (별에서 온 그대). Secret Garden (시크릿 가든, 2010) shares its Fantasy, Romance and Romantic comedy genres with My Love from the Star, and its themes include a personality swap. Goblin (쓸쓸하고 찬란하神 - 도깨비, 2016) also shares Fantasy, Romance and Romantic comedy with it, and its themes include goblins and reincarnation. Signal (시그널, 2016) shares the Sci-fi genre, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1422,7 +1422,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0008975000000000001
+   "cost": 0.0010128
   },
   {
    "picks": [
@@ -1431,7 +1431,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "Secret Garden, Goblin and Signal all share a genre with My Love from the Star. Secret Garden (시크릿 가든) from 2010 shares the genres Fantasy, Romance and Romantic comedy with it. Goblin (쓸쓸하고 찬란하神 - 도깨비) from 2016 shares the same three genres, and its themes include goblins and reincarnation. Signal (시그널) from 2016 shares the Sci-fi and Fantasy genres, and its themes include time slip and cold cases. (Showing 3 of 27 matching dramas.)",
+   "answer": "Secret Garden (2010), Goblin (2016) and Signal (2016) all share a genre with My Love from the Star. Secret Garden and Goblin both match it on Fantasy, Romance and Romantic comedy, and both were written by Kim Eun-sook. Signal shares the Sci-fi genre with My Love from the Star, and its other genre labels are Crime, Mystery and Thriller. Its themes include time slip and cold cases. (Showing 3 of 27 matching dramas. The full list is below.)",
    "paths": [
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Secret Garden (시크릿 가든)",
     "My Love from the Star (별에서 온 그대) → HAS_GENRE → Fantasy ← HAS_GENRE ← Goblin (쓸쓸하고 찬란하神 - 도깨비)",
@@ -1446,7 +1446,7 @@
      "My Love from the Star"
     ]
    ],
-   "cost": 0.0008370000000000001
+   "cost": 0.0008993
   }
  ],
  "7-after-ko": [
@@ -1457,7 +1457,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "별에서 온 그대와 장르가 같은 드라마는 시크릿 가든, 쓸쓸하고 찬란하神 - 도깨비, 시그널입니다. 시크릿 가든(2010)은 판타지, 로맨스, 로맨틱 코미디 장르가 같고, 신분 차이의 사랑과 인격의 교체를 주제로 합니다. 쓸쓸하고 찬란하神 - 도깨비(2016)는 판타지, 로맨스, 로맨틱 코미디 장르가 같고, 도깨비, 저승사자, 환생을 주제로 합니다. 시그널(2016)은 SF와 판타지 장르가 같으며, 타임 슬립과 미제 사건을 주제로 합니다. (조건에 맞는 27편 중 3편)",
+   "answer": "별에서 온 그대와 장르가 같은 드라마는 《시크릿 가든》, 《쓸쓸하고 찬란하神 - 도깨비》, 《시그널》입니다. 《시크릿 가든》(2010년)과 《쓸쓸하고 찬란하神 - 도깨비》(2016년)는 판타지, 로맨스, 로맨틱 코미디 장르가 같습니다. 《시그널》(2016년)은 SF와 판타지 장르가 같다고 기록되어 있습니다. (조건에 맞는 27편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 시크릿 가든",
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 쓸쓸하고 찬란하神 - 도깨비",
@@ -1472,7 +1472,7 @@
      "별에서 온 그대"
     ]
    ],
-   "cost": 0.0010528
+   "cost": 0.0009436
   },
   {
    "picks": [
@@ -1481,7 +1481,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "별에서 온 그대와 같은 장르를 가진 드라마로는 시크릿 가든과 쓸쓸하고 찬란하神 - 도깨비가 있습니다. 시크릿 가든(2010)은 판타지, 로맨스, 로맨틱 코미디 장르가 같고, 신분 차이의 사랑과 인격의 교체라는 주제 라벨을 가지고 있습니다. 쓸쓸하고 찬란하神 - 도깨비(2016)도 판타지, 로맨스, 로맨틱 코미디 장르가 같으며, 도깨비, 저승사자, 환생이 주제 라벨로 붙어 있습니다. 시그널(2016)은 SF와 판타지 장르가 같고, 타임 슬립과 미제 사건이라는 주제를 담고 있습니다. (조건에 맞는 27편 중 3편)",
+   "answer": "별에서 온 그대와 장르가 겹치는 드라마로는 《시크릿 가든》(2010), 《쓸쓸하고 찬란하神 - 도깨비》(2016), 《시그널》(2016)이 있습니다. 《시크릿 가든》과 《쓸쓸하고 찬란하神 - 도깨비》는 판타지, 로맨스, 로맨틱 코미디 장르가 겹치며, 《시크릿 가든》의 주제에는 신분 차이의 사랑과 몸이 바뀌는 남녀가 포함됩니다. 《시그널》은 SF와 판타지 장르가 겹치며, 주제로는 타임 슬립과 미제 사건이 있습니다. (조건에 맞는 27편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 시크릿 가든",
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 쓸쓸하고 찬란하神 - 도깨비",
@@ -1496,7 +1496,7 @@
      "별에서 온 그대"
     ]
    ],
-   "cost": 0.0008768000000000001
+   "cost": 0.0009996
   },
   {
    "picks": [
@@ -1505,7 +1505,7 @@
     "Drama:시그널"
    ],
    "total": 27,
-   "answer": "별에서 온 그대와 장르가 겹치는 드라마로는 시크릿 가든, 쓸쓸하고 찬란하神 - 도깨비, 시그널이 있습니다. 시크릿 가든(2010)은 로맨틱 코미디, 로맨스, 판타지 장르가 같고, 주제로는 신분 차이의 사랑과 몸이 바뀌는 남녀가 있습니다. 쓸쓸하고 찬란하神 - 도깨비(2016)는 판타지, 로맨스, 로맨틱 코미디 장르가 같고, 주제로는 도깨비, 저승사자, 환생이 있습니다. 시그널(2016)은 SF와 판타지 장르가 같고, 주제로는 타임 슬립과 미제 사건이 있습니다. (조건에 맞는 27편 중 3편)",
+   "answer": "별에서 온 그대와 같은 장르를 가진 드라마로는 《시크릿 가든》, 《쓸쓸하고 찬란하神 - 도깨비》, 《시그널》이 있습니다. 《시크릿 가든》(2010)은 판타지, 로맨스, 로맨틱 코미디 장르가 같고, 주제로 신분 차이의 사랑과 인격의 교체를 다룹니다. 《쓸쓸하고 찬란하神 - 도깨비》(2016)도 판타지, 로맨스, 로맨틱 코미디가 같으며, 주제로 도깨비와 저승사자, 환생이 있습니다. 《시그널》(2016)은 SF와 판타지가 같고, 주제로 타임 슬립과 미제 사건이 있습니다. (조건에 맞는 27편 중 3편입니다. 전체 목록은 아래에 있습니다.)",
    "paths": [
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 시크릿 가든",
     "별에서 온 그대 → HAS_GENRE → 판타지 ← HAS_GENRE ← 쓸쓸하고 찬란하神 - 도깨비",
@@ -1520,7 +1520,7 @@
      "별에서 온 그대"
     ]
    ],
-   "cost": 0.0008743000000000001
+   "cost": 0.0009781
   }
  ],
  "8-before-en": [
@@ -1530,7 +1530,7 @@
     "Drama:고독"
    ],
    "total": 2,
-   "answer": "Two dramas are set on Jeju Island. Our Blues (2022) is an omnibus with fantasy, romance and comedy labels, and its themes include life, family, first love and friendship. Solitude (2002) is a melodrama whose themes include love, family, single mothers and older-younger romance.",
+   "answer": "Two dramas in the data are set on Jeju Island. Our Blues (우리들의 블루스), from 2022, is an omnibus with genres including fantasy, romance and comedy, and its themes include family and first love. Solitude (고독), from 2002, is a melodrama whose themes include single mothers and older-younger romance.",
    "paths": [
     "Jeju Island ← SET_IN ← Our Blues (우리들의 블루스)",
     "Jeju Island ← SET_IN ← Solitude (고독)"
@@ -1544,7 +1544,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.00046080000000000003
+   "cost": 0.0005226
   },
   {
    "picks": [
@@ -1552,7 +1552,7 @@
     "Drama:고독"
    ],
    "total": 2,
-   "answer": "Two dramas on the site are set on Jeju Island. Our Blues (우리들의 블루스) came out in 2022 and is an omnibus with genres including fantasy, romance and comedy, and its themes include life, family, first love and friendship. Solitude (고독) came out in 2002 and is a melodrama whose themes include love, family, single mothers and older-younger romance.",
+   "answer": "Two dramas in the data are set on Jeju Island. Our Blues (우리들의 블루스) (2022) is an omnibus with genres including fantasy, romance and comedy, and its themes include life, family, first love and friendship. Solitude (고독) (2002) is a melodrama whose themes include love, family, single mothers and older-younger romance.",
    "paths": [
     "Jeju Island ← SET_IN ← Our Blues (우리들의 블루스)",
     "Jeju Island ← SET_IN ← Solitude (고독)"
@@ -1566,7 +1566,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.0004738
+   "cost": 0.0005266
   },
   {
    "picks": [
@@ -1574,7 +1574,7 @@
     "Drama:고독"
    ],
    "total": 2,
-   "answer": "Two dramas are set on Jeju Island. Our Blues (2022) is an omnibus with fantasy, romance and comedy elements, and its themes include life, family, first love and friendship. Solitude (2002) is a melodrama whose themes include love, family, single mothers and older-younger romance.",
+   "answer": "Two dramas in the data are set on Jeju Island. Our Blues (우리들의 블루스) from 2022 is set on Jeju Island, and its genres include omnibus, fantasy, romance and comedy, with themes such as life, family, first love and friendship. Solitude (고독) from 2002 is also set on Jeju Island, and it is labeled melodrama with themes that include love, family, single mothers and older-younger romance.",
    "paths": [
     "Jeju Island ← SET_IN ← Our Blues (우리들의 블루스)",
     "Jeju Island ← SET_IN ← Solitude (고독)"
@@ -1588,7 +1588,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.00046080000000000003
+   "cost": 0.0005401
   }
  ],
  "8-after-en": [
@@ -1606,7 +1606,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.0003421
+   "cost": 0.0003957
   },
   {
    "picks": [],
@@ -1622,7 +1622,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.0003421
+   "cost": 0.0003957
   },
   {
    "picks": [],
@@ -1638,7 +1638,7 @@
      "Jeju Island"
     ]
    ],
-   "cost": 0.0003421
+   "cost": 0.0003957
   }
  ],
  "8-after-ko": [
@@ -1653,10 +1653,10 @@
     [
      "SET_IN",
      "direct",
-     "제주도"
+     "Jeju Island"
     ]
    ],
-   "cost": 0.00034080000000000004
+   "cost": 0.00039590000000000003
   },
   {
    "picks": [],
@@ -1672,7 +1672,7 @@
      "제주도"
     ]
    ],
-   "cost": 0.00034080000000000004
+   "cost": 0.0003994
   },
   {
    "picks": [],
@@ -1688,7 +1688,7 @@
      "제주도"
     ]
    ],
-   "cost": 0.00034080000000000004
+   "cost": 0.0003944
   }
  ]
 }
