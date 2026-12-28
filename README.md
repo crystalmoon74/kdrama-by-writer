@@ -31,6 +31,7 @@ streamlit run app.py
 | `run_checks.py`, `data/checks.csv` | 확인 문항 8개의 변경 전후 판정 |
 | `run_tests.py`, `tests/`, `TEST_LOG.md` | 테스트와 결과 |
 | `DECISIONS.md` | 의사결정 로그 |
+| `PEER_REVIEW.md` | 피어리뷰(PRT) 초안 |
 
 ## Data / 자료
 
