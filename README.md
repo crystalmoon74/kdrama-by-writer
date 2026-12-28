@@ -6,6 +6,8 @@ Ask about a Korean drama, an actor or a writer, in English or Korean. The app fo
 
 ![First screen](output/screenshots/home.jpg)
 
+**Try it / 써 보기:** https://kdrama-by-writer-biplc4paa4vjefegrtmpkv.streamlit.app/
+
 ## Run it / 실행하기
 
 Python 3.14에서 만들고 확인했다.
