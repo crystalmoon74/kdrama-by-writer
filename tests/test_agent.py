@@ -50,7 +50,7 @@ class AgentTest(unittest.TestCase):
         s = run(Q1, GOBLIN)
         self.assertEqual((len(s["picks"]), s["total"], s["written_by"]), (3, 12, "model"))
         self.assertNotIn("Drama:쓸쓸하고 찬란하神 - 도깨비", self.nodes(s))
-        self.assertIn("(Showing 3 of 12 matching dramas.)", s["answer"])
+        self.assertIn("(Showing 3 of 12 matching dramas. The full list is below.)", s["answer"])
 
     def test_every_pick_has_evidence(self):
         for p in run(Q1, GOBLIN)["picks"]:
@@ -100,8 +100,19 @@ class AgentTest(unittest.TestCase):
         self.assertTrue(run("박지은 작가가 도깨비를 썼어?", made)["answer"].startswith("아니요"))
         self.assertTrue(run("박지은 작가가 별에서 온 그대를 썼어?", made)["answer"].startswith("네"))
 
-    def test_dramas_have_no_full_list(self):
-        self.assertEqual(run(Q1, GOBLIN)["everyone"], [])
+    def test_every_drama_of_a_writer_is_listed(self):
+        s = run("김은숙 작가의 드라마 추천해 줘", plan(cond("WROTE", "김은숙")))
+        rows = s["everyone"]
+        self.assertEqual((len(s["picks"]), s["total"], len(rows), len({r[0] for r in rows})), (3, 13, 13, 13))
+        self.assertEqual([r[0] for r in rows[:3]], [p["title"] for p in s["picks"]])        # 추천한 순서 그대로다
+        self.assertTrue({"더 글로리", "태양의 후예", "미스터 션샤인"} <= {r[0] for r in rows})
+        self.assertTrue(all(r[1] for r in rows))
+        self.assertIn("(조건에 맞는 13편 중 3편입니다. 전체 목록은 아래에 있습니다.)", s["answer"])
+
+    def test_short_results_have_no_full_list(self):
+        s = run("Which drama did Kim Eun-hee make with a director of Park Hae-young's dramas?",
+                plan(cond("DIRECTED", "Park Hae-young", "works_of_writer"), cond("WROTE", "Kim Eun-hee")))
+        self.assertEqual((s["everyone"], "full list" in s["answer"]), ([], False))
 
     def test_unknown_name_gets_no_recommendation(self):
         s = run("Dramas by the writer of Squid Game?", plan(cond("WROTE", "Squid Game", "same_as_drama")))

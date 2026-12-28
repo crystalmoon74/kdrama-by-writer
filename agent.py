@@ -144,7 +144,7 @@ class State(TypedDict, total=False):
     confirmed: bool          # 예/아니요 질문의 답
     total: int               # 상한으로 자르기 전의 개수
     triples: list[dict]      # 답의 근거가 된 삼중항
-    everyone: list[list]     # 상한 때문에 다 보이지 못한 답의 전체 명단: [이름, 이유, 주요 출연]
+    everyone: list[list]     # 상한 때문에 다 보이지 못한 답의 전체 명단: [이름, 이유, 주요 출연]. 드라마는 [제목, 연도, 장르]
     problem: tuple           # 답하지 못하는 까닭
     answer: str
     written_by: str          # "model", "template", "fixed"
@@ -401,8 +401,12 @@ def recommend(state):
             "sources": sorted({s for e in own for s in e.sources}),
         })
     everyone = []
-    if is_list and not confirmed and len(ranked) > len(picks):
+    if not confirmed and len(ranked) > len(picks):
         for node in ranked:
+            if not is_list:
+                genres = [names.label(e.t, lang) for e in around(q, node, "HAS_GENRE")]
+                everyone.append([names.label(node, lang), (q.g.nodes[node].get("start") or "")[:4], ", ".join(genres)])
+                continue
             why = list(dict.fromkeys(reason(path_nodes(es), es, names, lang) for _, es in matches[node]))
             everyone.append([names.label(node, lang), "; ".join(why[:4]), " ".join(main_cast(q, names, node, matches[node], lang))])
     return {"picks": picks, "confirmed": confirmed, "total": len(matches), "triples": list(used.values()), "everyone": everyone}
@@ -478,7 +482,8 @@ def total_note(state):
     if state["plan"]["target"] == "connected":
         unit = "명" if state["picks"][0]["node"].startswith("Person:") else "개"
         return f" (전체 {total}{unit} 중 {shown}{unit})" if state["lang"] == "ko" else f" (Showing {shown} of {total}.)"
-    return f" (조건에 맞는 {total}편 중 {shown}편)" if state["lang"] == "ko" else f" (Showing {shown} of {total} matching dramas.)"
+    return (f" (조건에 맞는 {total}편 중 {shown}편입니다. 전체 목록은 아래에 있습니다.)" if state["lang"] == "ko"
+            else f" (Showing {shown} of {total} matching dramas. The full list is below.)")
 
 
 CLAIM = {"WROTE": ("a writer of {d}", "{d}의 작가"), "DIRECTED": ("a director of {d}", "{d}의 연출자"),
@@ -583,6 +588,8 @@ def main():
         for path in p["paths"]:
             print(f"    {path}")
         print(f"    출처: {', '.join(p['sources'][:4])}")
+    if s.get("everyone"):
+        print(f"\n전체 {len(s['everyone'])}개: " + ", ".join(row[0] for row in s["everyone"]))
     print(f"\n반경 {s.get('radius', 0)}, 조회한 삼중항 {s.get('explored', 0)}개, 근거 {len(s['triples'])}개, 약 ${cost(s['usage']):.5f}")
 
 

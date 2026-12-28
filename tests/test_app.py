@@ -24,7 +24,12 @@ class Fake:
         if "boom" in state["question"]:
             raise RuntimeError("secret detail")
         if "crowd" in state["question"]:
+            yield {"route": {"lang": "en", "plan": {"check": "", "target": "connected"}}}
             yield {"recommend": EMPTY | {"answer": "crowd", "everyone": [["Kim Woo-bin", "2 dramas", "main cast of The Heirs"], ["Someone", "2 dramas", ""]]}}
+            return
+        if "works" in state["question"]:
+            yield {"route": {"lang": "en", "plan": {"check": "", "target": "drama"}}}
+            yield {"recommend": EMPTY | {"answer": "works", "everyone": [["Goblin", "2016", "Fantasy"], ["The Glory", "2022", ""]]}}
             return
         problem = "error" if "flaky" in state["question"] else "empty"
         yield {"route": {"lang": "en", "plan": {"check": False}}}
@@ -125,6 +130,12 @@ class AppFlow(AppCase):
         self.ask("crowd")
         self.assertIn("See the full list (2)", [e.label for e in self.at.expander])
         self.assertEqual(list(self.at.dataframe[0].value["Name"]), ["Kim Woo-bin", "Someone"])
+        self.assertFalse(self.at.expander[0].proto.expanded)
+
+    def test_all_dramas_are_open_below_the_picks(self):
+        self.ask("works")
+        self.assertEqual((self.at.expander[0].label, self.at.expander[0].proto.expanded), ("See the full list (2)", True))
+        self.assertEqual(list(self.at.dataframe[0].value.columns), ["Drama", "Year", "Genres"])
 
     def test_markup_in_a_question_is_escaped(self):
         self.ask("<img src=x onerror=alert(1)>")
