@@ -25,6 +25,9 @@ try:                                       # 배포한 곳에서는 플랫폼의
 except (FileNotFoundError, KeyError):
     pass
 
+import fresh                                              # noqa: E402
+
+fresh.load_agent(lambda: (st.cache_resource.clear(), st.cache_data.clear()))
 from agent import MAX_QUESTION, build_agent, resources   # noqa: E402
 from names import REL_LABEL                               # noqa: E402
 

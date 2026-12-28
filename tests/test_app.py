@@ -1,5 +1,6 @@
 """웹 화면: 예시, 언어, 한도, 저장한 답, 오류 안내, 입력값 처리. 에이전트는 가짜로 바꾼다."""
 import re
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -8,6 +9,7 @@ import streamlit as st
 from streamlit.testing.v1 import AppTest
 
 import agent
+import fresh
 
 APP = str(Path(__file__).parent.parent / "app.py")
 EMPTY = {"written_by": "fixed", "picks": [], "total": 0, "triples": []}
@@ -33,6 +35,7 @@ class Fake:
 class AppFlow(unittest.TestCase):
     def setUp(self):
         st.cache_resource.clear()
+        agent.loaded_from = fresh.stamp()       # 가짜로 바꾼 모듈을 다시 불러오지 않게 한다
         self.fake = Fake()
         for patch in (mock.patch.object(agent, "build_agent", lambda: self.fake), mock.patch("sys.stderr")):
             patch.start()
@@ -108,6 +111,19 @@ class AppFlow(unittest.TestCase):
         self.assertEqual(len(self.fake.calls), 300)
         self.assertIn("limit for today", self.ask("one more", self.visitor()))
         self.assertEqual(len(self.fake.calls), 300)
+
+    def test_changed_files_are_loaded_again(self):
+        kept = dict(sys.modules)
+        self.addCleanup(lambda: sys.modules.update(kept))
+        same = fresh.load_agent(lambda: self.fail("바뀌지 않았는데 비웠다"))
+        self.assertIs(same, agent)
+        cleared = []
+        with mock.patch.object(fresh, "stamp", lambda: "new files"):
+            newer = fresh.load_agent(lambda: cleared.append(1))
+            self.assertIsNot(newer, agent)
+            self.assertIsNot(sys.modules["query"], kept["query"])
+            fresh.load_agent(lambda: cleared.append(2))
+        self.assertEqual(cleared, [1])
 
     def test_full_list_is_shown(self):
         self.ask("crowd")

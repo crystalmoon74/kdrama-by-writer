@@ -31,14 +31,16 @@ def group(name):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    with ThreadPoolExecutor(len(GROUPS)) as pool:
+    with ThreadPoolExecutor(len(GROUPS) + 1) as pool:
+        if "--live" in sys.argv:            # 서로 기다릴 필요가 없으므로 함께 돌린다
+            from tests import live
+            asked = pool.submit(live.run)
         results = list(pool.map(group, GROUPS))
     bad = sum(len(f) for _, _, f, _ in results)
     out = [f"### {datetime.datetime.now():%Y-%m-%d %H:%M}\n", "| 묶음 | 테스트 | 실패 | 시간 |", "|---|---|---|---|"]
     out += [f"| {GROUPS[n]} (`tests/{n}.py`) | {t}개 | {', '.join(f) or '없음'} | {s:.0f}초 |" for n, t, f, s in results]
     if "--live" in sys.argv:
-        from tests import live
-        rows, note = live.run()
+        rows, note = asked.result()
         failed = [r for r in rows if not r[1]]
         bad += len(failed)
         out += [f"| 실제 모델 (`tests/live.py`) | {len(rows)}개 | {len(failed) or '없음'}{'개' if failed else ''} | |", "", note]

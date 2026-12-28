@@ -27,6 +27,7 @@ streamlit run app.py
 | `extract.py`, `link_people.py` | 관계 추출, 이름이 같은 사람 나누기 |
 | `build_graph.py`, `visualize.py` | 변경 전후 그래프 만들기, 비교 화면(`output/compare.html`) |
 | `names.py`, `query.py`, `agent.py` | 이름 찾기, 그래프 조회, LangGraph 에이전트 |
+| `fresh.py` | 배포한 앱에서 바뀐 코드를 다시 불러오기 |
 | `app.py`, `explorer/`, `build_explorer.py` | 웹 화면, 삼중항 탐색기와 그 자료 |
 | `run_checks.py`, `data/checks.csv` | 확인 문항 8개의 변경 전후 판정 |
 | `run_tests.py`, `tests/`, `TEST_LOG.md` | 테스트와 결과 |
