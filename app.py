@@ -138,6 +138,10 @@ h2.part{font-size:1.35rem;letter-spacing:-.02em;margin:1.6rem 0 0;padding:0}
 .foot{margin-top:3rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:.85rem;opacity:.75;line-height:1.55}
 .foot a{color:inherit}
 @media(max-width:640px){.st-key-top>:nth-child(2){order:3}.block-container{padding:.8rem 1rem 2rem}.answer{font-size:1.08rem}}
+/* Streamlit Cloud가 붙이는 메뉴(위)와 배지(아래)가 버튼과 글을 가리지 않게 한다 */
+[data-testid=stHeader],[data-testid=stToolbar]{pointer-events:none}
+[data-testid=stToolbarActions],[data-testid=stMainMenu]{pointer-events:auto;background:light-dark(#fff,#111113);border-radius:8px}
+.stApp:has([data-testid=stToolbarActionButton]) .block-container{padding-top:3.6rem;padding-bottom:5.5rem}
 </style>"""
 
 
