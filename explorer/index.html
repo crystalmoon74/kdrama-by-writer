@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triple explorer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--pt:#cc2446;--bg:#fff;--card:#fdf1f3;--ink:#141416;--muted:#5d6068;--line:#dcdde1;--mid:#8c9099;--soft:#d3d5da}
+:root.dark{--bg:#111113;--card:#241b1e;--ink:#f4f4f5;--muted:#a8abb4;--line:#35363b;--mid:#8b8f99;--soft:#4a4c54}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 "Pretendard Variable",Pretendard,system-ui,"Malgun Gothic",sans-serif}
+#app{display:grid;grid-template-columns:288px 1fr;gap:16px;height:100%}
+#app.evidence{grid-template-columns:1fr;grid-template-rows:1fr!important}
+#app.evidence #net *{touch-action:pan-y!important} /* 휴대폰에서 그래프 위를 쓸어도 화면이 넘어간다 */
+#app.evidence #panel,#app.evidence #status{display:none}
+#panel{background:var(--card);border-radius:20px;padding:16px 18px;overflow:auto}
+#panel>summary{list-style:none;font-weight:650;cursor:pointer;display:none;min-height:28px}
+#panel>summary::after{content:"+";float:right;font-size:20px;line-height:1}
+#panel[open]>summary::after{content:"–"}
+h2{font-size:13px;font-weight:650;margin:18px 0 6px}
+label.row{display:flex;align-items:center;gap:8px;min-height:28px;cursor:pointer}
+label.row .n{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=checkbox]{accent-color:var(--pt);width:16px;height:16px;margin:0;flex:none}
+input[type=range]{width:100%;accent-color:var(--pt);margin:6px 0 0}
+.field{display:flex;justify-content:space-between;margin-top:14px}
+.field b{font-variant-numeric:tabular-nums}
+#search{width:100%;height:42px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:0 16px;font:inherit}
+:focus-visible{outline:2px solid var(--pt);outline-offset:2px}
+#hits{list-style:none;margin:6px 0 0;padding:0}
+#hits button{width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:7px 10px;border-radius:10px;cursor:pointer}
+#hits button:hover,#hits button:focus{background:var(--bg)}
+#hits small{color:var(--muted)}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px;margin-top:8px}
+.seg button{flex:1;border:0;border-radius:999px;background:none;color:var(--muted);font:inherit;min-height:32px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pt);color:#fff;font-weight:600}
+#stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0}
+#net{position:absolute;inset:0}
+#status{position:absolute;left:16px;top:12px;right:16px;pointer-events:none;color:var(--muted);font-size:13px}
+#status strong{display:block;color:var(--ink);font-size:17px;letter-spacing:-.01em}
+#tip{position:absolute;display:none;max-width:290px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px;font-size:13px;pointer-events:none;z-index:3;overflow-wrap:anywhere}
+#tip b{display:block;margin-bottom:2px}
+#tip div{opacity:.86}
+#hint{position:absolute;left:16px;bottom:10px;right:16px;color:var(--muted);font-size:12px;pointer-events:none}
+.swatch{flex:none}
+@media(max-width:719px){#app{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:10px}#panel{padding:12px 16px;max-height:420px}#panel>summary{display:block}label.row{min-height:36px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <details id="panel" open>
+    <summary id="t-panel"></summary>
+    <input id="search" type="search" autocomplete="off">
+    <ul id="hits"></ul>
+    <h2 id="t-version"></h2><div class="seg" id="version"></div>
+    <h2 id="t-radius"></h2><div class="seg" id="radius"></div>
+    <label class="field" for="max"><span id="t-max"></span><b id="v-max"></b></label><input id="max" type="range" min="20" max="200" step="10">
+    <label class="field" for="cap"><span id="t-cap"></span><b id="v-cap"></b></label><input id="cap" type="range" min="10" max="200" step="10">
+    <h2 id="t-rels"></h2><div id="rels"></div>
+    <h2 id="t-types"></h2><div id="types"></div>
+  </details>
+  <div id="stage"><div id="net" role="img"></div><div id="status" aria-live="polite"></div><div id="hint"></div><div id="tip"></div></div>
+</div>
+<script src="vis-network.min.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const G = window.GRAPH, $ = id => document.getElementById(id);
+const TEXT = {
+  en: {panel:"Controls", search:"Search a drama, person, genre…", version:"Graph version", before:"Before", after:"After", radius:"Radius", hop1:"1 hop", hop2:"2 hops",
+    max:"Max nodes", cap:"Do not expand above (edges)", rels:"Relations", types:"Node types", hint:"Double-click a node to make it the centre. Hover or tap a line for details.",
+    shown:(n,e)=>`${n} nodes, ${e} relations shown`, hidden:n=>`${n} more nodes hidden by the limit`, none:"Nothing found", source:"Source", links:"relations",
+    absent:"This node has no relations with the current filters.", canvas:"Graph of dramas and the people, genres and awards linked to them",
+    props:{year:"Year",category:"Category",work:"For",character:"Role",role:"Credit",count:"Dramas together",works:"Dramas",as:"Job"},
+    values:{"배우":"actor","연출":"director","극본":"writer","공동 극본":"co-writer","원작":"original story","크리에이터":"creator","공동연출":"co-director"},
+    type:{Drama:"Dramas",Person:"People",Award:"Awards",Genre:"Genres",Theme:"Themes",Organization:"Companies",Location:"Places"}},
+  ko: {panel:"조작 패널", search:"작품, 사람, 장르 검색", version:"그래프 버전", before:"변경 전", after:"변경 후", radius:"반경", hop1:"1홉", hop2:"2홉",
+    max:"최대 노드 수", cap:"펼침 제한(엣지 수)", rels:"관계", types:"노드 종류", hint:"노드를 두 번 누르면 가운데로 옮깁니다. 선에 마우스를 올리거나 누르면 자세한 내용이 나옵니다.",
+    shown:(n,e)=>`노드 ${n}개, 관계 ${e}개 표시`, hidden:n=>`상한 때문에 숨긴 노드 ${n}개`, none:"찾는 이름이 없습니다", source:"출처", links:"개 관계",
+    absent:"지금 필터에서는 이 노드에 이어진 관계가 없습니다.", canvas:"드라마와 사람, 장르, 수상 관계 그래프",
+    props:{year:"연도",category:"부문",work:"작품",character:"배역",role:"역할",count:"함께한 작품 수",works:"함께한 작품",as:"맡은 일"}, values:{},
+    type:{Drama:"작품",Person:"사람",Award:"시상식",Genre:"장르",Theme:"소재",Organization:"회사",Location:"장소"}}
+};
+// 관계는 색과 선 모양을 함께 써서 구분한다. 노드 종류는 모양으로 구분한다.
+const REL = {WROTE:["#257de0",0],WORKED_WITH:["#e8622a",0],DIRECTED:["#7a54cf",0],ACTED_IN:["#8c9099",0],HAS_GENRE:["#b58900",[8,5]],HAS_THEME:["#d1478f",[2,5]],
+  WON_AWARD:["#c22f2f",[12,4]],PRODUCED_OR_DISTRIBUTED_BY:["#6fae4f",[8,4,2,4]],SET_IN:["#00a082",[3,3]]};
+const SHAPE = {Drama:"square",Person:"dot",Award:"star",Genre:"diamond",Theme:"triangle",Organization:"triangleDown",Location:"hexagon"};
+const MARK = {square:'<rect x="2" y="2" width="10" height="10"/>',dot:'<circle cx="7" cy="7" r="5"/>',star:'<path d="M7 1l1.8 4h4.2l-3.4 2.6 1.3 4.4L7 9.4 3.1 12l1.3-4.4L1 5h4.2z"/>',
+  diamond:'<path d="M7 1l6 6-6 6-6-6z"/>',triangle:'<path d="M7 2l6 10H1z"/>',triangleDown:'<path d="M7 12L1 2h12z"/>',hexagon:'<path d="M4 2h6l3 5-3 5H4L1 7z"/>'};
+const typeOf = i => G.nodes[i][0].split(":",1)[0], ids = new Map(G.nodes.map((n,i)=>[n[0],i])), writers = new Set(G.writers.map(w=>ids.get(w)));
+const norm = s => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,"");
+const keys = G.nodes.map(n=>[n[1],n[2],...n[3]].map(norm));
+const S = {lang:"en",version:2,radius:1,max:100,cap:60,center:ids.get("Person:김은숙"),rels:new Set(Object.keys(REL)),types:new Set(Object.keys(SHAPE)),path:[],evidence:null};
+let adj, network, shownEdges = [];
+
+function index(){
+  adj = G.nodes.map(()=>[]);
+  G.edges.forEach((e,i)=>{ if(e[5]&S.version){ adj[e[0]].push(i); if(e[2]!==e[0]) adj[e[2]].push(i); }});
+}
+const other = (e,n) => e[0]===n ? e[2] : e[0];
+const name = i => G.nodes[i][S.lang==="ko"?1:2];
+const allowed = e => S.rels.has(e[1]) && S.types.has(typeOf(e[0])) && S.types.has(typeOf(e[2]));
+
+// 가까운 노드부터, 관계마다 하나씩 번갈아 고른다. 한 관계가 화면을 다 차지하지 않는다.
+function pick(){
+  const chosen = new Map([[S.center,0]]); let hidden = new Set(), frontier = [S.center];
+  S.path.forEach(i=>{ if(!chosen.has(i)) chosen.set(i,1); });
+  for(let hop=1; hop<=S.radius; hop++){
+    const groups = {};
+    for(const n of frontier){
+      if(n!==S.center && adj[n].length>S.cap) continue;
+      for(const i of adj[n]){
+        const e=G.edges[i], m=other(e,n);
+        if(!S.rels.has(e[1]) || !S.types.has(typeOf(m)) || chosen.has(m)) continue;
+        (groups[e[1]] ??= new Map()).set(m,(groups[e[1]].get(m)||0)+(e[3].count||1));
+      }
+    }
+    const queues = Object.keys(REL).filter(r=>groups[r]).map(r=>[...groups[r]].sort((a,b)=>b[1]-a[1]||adj[b[0]].length-adj[a[0]].length).map(x=>x[0]));
+    const next = [];
+    while(queues.some(q=>q.length)) for(const q of queues){
+      const m=q.shift(); if(m===undefined||chosen.has(m)) continue;
+      if(chosen.size<S.max){ chosen.set(m,hop); next.push(m); } else hidden.add(m);
+    }
+    frontier = next;
+  }
+  hidden = new Set([...hidden].filter(m=>!chosen.has(m)));
+  return [chosen,hidden.size];
+}
+
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function draw(){
+  const c={pt:css("--pt"),ink:css("--ink"),bg:css("--bg"),mid:css("--mid"),soft:css("--soft")}, t=TEXT[S.lang];
+  let chosen, hidden=0, list;
+  if(S.evidence){
+    const want=new Set(S.evidence.map(x=>x.join("|")));
+    list=G.edges.filter(e=>want.has([G.nodes[e[0]][0],e[1],G.nodes[e[2]][0]].join("|")));
+    chosen=new Map(list.flatMap(e=>[[e[0],1],[e[2],1]]));
+  } else {
+    [chosen,hidden]=pick();
+    list=G.edges.filter(e=>(e[5]&S.version)&&chosen.has(e[0])&&chosen.has(e[2])&&allowed(e));
+  }
+  // 같은 두 노드를 잇는 같은 관계는 선 하나로 모으고, 내용은 설명에 함께 적는다
+  const merged=new Map(); for(const e of list){ const k=[e[0],e[1],e[2]].join("|"); merged.has(k)?merged.get(k).push(e):merged.set(k,[e]); }
+  shownEdges=[...merged.values()];
+  const onPath=(a,b)=>S.path.some((n,i)=>i&&((S.path[i-1]===a&&n===b)||(S.path[i-1]===b&&n===a)));
+  const small=chosen.size<=(innerWidth<720?12:S.evidence?40:26);
+  // 이름표는 중요한 노드부터 붙인다. 확대하면 나머지도 나온다
+  const rank=[...chosen.keys()].sort((a,b)=>weight(b)-weight(a)), first=new Set(rank.slice(0,small?rank.length:innerWidth<720?14:34));
+  const nodes=[...chosen.keys()].map(i=>{
+    const type=typeOf(i), w=writers.has(i), mid=!S.evidence&&i===S.center, strong=mid||S.path.includes(i);
+    const fill=w?c.pt:type==="Drama"?c.mid:type==="Person"?c.soft:c.bg;
+    return {id:i,text:name(i).length>26?name(i).slice(0,25)+"…":name(i),first:first.has(i),big:w||strong,shape:SHAPE[type],size:Math.min(30,(w?13:6)+2.1*Math.sqrt(adj[i].length)),
+      borderWidth:mid?5:strong?4:1.5,color:{background:fill,border:strong?c.ink:w?c.pt:c.mid,highlight:{background:fill,border:c.ink},hover:{background:fill,border:c.ink}},
+      font:{color:c.ink,face:"Pretendard Variable, system-ui, Malgun Gothic, sans-serif",strokeColor:c.bg}};
+  });
+  const edges=shownEdges.map((es,i)=>{
+    const [h,r,to]=es[0], hot=onPath(h,to), main=r==="WROTE"||r==="WORKED_WITH", count=es[0][3].count||1;
+    return {id:i,from:h,to,color:{color:REL[r][0],highlight:REL[r][0],hover:REL[r][0],opacity:S.path.length&&!hot?.28:.85},dashes:REL[r][1]||false,
+      width:hot?6:main?2.4+Math.min(4,count*.4):1.2,arrows:r==="WORKED_WITH"?"":{to:{enabled:true,scaleFactor:.55}},
+      label:small||hot?G.rels[r][S.lang==="ko"?1:0]:undefined,font:{size:11,color:c.ink,strokeWidth:4,strokeColor:c.bg,align:"middle"}};
+  });
+  hide(); if(network) network.destroy();
+  const data=new vis.DataSet(nodes);
+  // 이름표 크기는 확대 정도와 상관없이 화면에서 같게 보이도록 맞춘다
+  let shownAt=0; const labels=()=>{ const k=network.getScale(); if(Math.abs(k/shownAt-1)<.08) return; shownAt=k;
+    data.update(nodes.map(n=>({id:n.id,label:n.first||k>1.1?n.text:" ",font:{...n.font,size:(n.big?15:12)/k,strokeWidth:3/k}})));
+    lines.update(edges.filter(e=>e.label).map(e=>({id:e.id,font:{...e.font,size:11/k,strokeWidth:3/k}}))); };
+  const lines=new vis.DataSet(edges);
+  network=new vis.Network($("net"),{nodes:data,edges:lines},{nodes:{scaling:{label:false}},layout:{randomSeed:7,improvedLayout:nodes.length<80},interaction:{hover:true,tooltipDelay:0,keyboard:false,zoomView:!S.evidence,zoomSpeed:.5},
+    physics:{solver:"forceAtlas2Based",forceAtlas2Based:{gravitationalConstant:S.evidence?-90:-48,springLength:S.evidence?130:70,avoidOverlap:.4},stabilization:{iterations:260,fit:true}},edges:{scaling:{label:false},smooth:{type:"dynamic"}}});
+  network.once("stabilizationIterationsDone",()=>{ network.setOptions({physics:false}); network.fit(); network.moveTo({scale:Math.min(1.6,network.getScale()*.9)}); labels(); });
+  network.on("doubleClick",p=>{ if(p.nodes.length&&!S.evidence) go(p.nodes[0]); });
+  network.on("hoverEdge",p=>show(edgeTip(p.edge),p.pointer.DOM)); network.on("blurEdge",hide);
+  network.on("hoverNode",p=>show(nodeTip(p.node),p.pointer.DOM)); network.on("blurNode",hide);
+  network.on("click",p=>{ if(p.nodes.length) show(nodeTip(p.nodes[0]),p.pointer.DOM); else if(p.edges.length) show(edgeTip(p.edges[0]),p.pointer.DOM); else hide(); });
+  network.on("dragStart",hide); network.on("zoom",()=>{ hide(); labels(); });
+  const s=$("status"); s.replaceChildren();
+  if(!S.evidence){ s.append(el("strong",name(S.center)),nodes.length>1?t.shown(nodes.length,shownEdges.length)+(hidden?" · "+t.hidden(hidden):""):t.absent); }
+  $("net").setAttribute("aria-label",t.canvas);
+}
+const weight = i => (i===S.center||S.path.includes(i)?1e6:0)+(writers.has(i)?1e5:0)+(typeOf(i)==="Drama"?200:0)+adj[i].length;
+function el(tag,text){ const x=document.createElement(tag); x.textContent=text; return x; }
+function value(k,v){
+  if(Array.isArray(v)) return v.map(x=>value(k,x)).join(", ");
+  if((k==="works"||k==="work")&&ids.has("Drama:"+v)) return name(ids.get("Drama:"+v));
+  return TEXT[S.lang].values[v]||String(v);
+}
+function edgeTip(i){
+  const es=shownEdges[i], t=TEXT[S.lang], [h,r,to]=es[0], ko=S.lang==="ko";
+  const out=[el("b",`${name(h)} → ${G.rels[r][ko?1:0]} → ${name(to)}`)];
+  es.slice(0,4).forEach(e=>{ const p=Object.entries(e[3]).map(([k,v])=>`${t.props[k]||k}: ${value(k,v)}`).join(" · "); if(p) out.push(el("div",p)); });
+  if(es.length>4) out.push(el("div",`+${es.length-4}`));
+  out.push(el("div",`${t.source}: ${[...new Set(es.flatMap(e=>e[4]))].slice(0,4).map(d=>G.docs[d]).join(", ")}`));
+  return out;
+}
+function nodeTip(i){ const t=TEXT[S.lang], n=G.nodes[i]; return [el("b",n[1]===n[2]?n[1]:`${name(i)} · ${n[S.lang==="ko"?2:1]}`),el("div",`${t.type[typeOf(i)]} · ${adj[i].length}${S.lang==="ko"?"":" "}${t.links}`)]; }
+function show(parts,at){
+  const tip=$("tip"), box=$("stage"); tip.replaceChildren(...parts); tip.style.display="block";
+  tip.style.left=Math.max(8,Math.min(at.x+14,box.clientWidth-tip.offsetWidth-8))+"px";
+  tip.style.top=(at.y+16+tip.offsetHeight>box.clientHeight?Math.max(8,at.y-tip.offsetHeight-12):at.y+16)+"px";
+}
+function hide(){ $("tip").style.display="none"; }
+function go(i){ S.center=i; S.path=[]; $("search").value=""; $("hits").replaceChildren(); draw(); }
+
+function segment(id,items,current,set){
+  $(id).replaceChildren(...items.map(([v,label])=>{ const b=el("button",label); b.type="button"; b.setAttribute("aria-pressed",v===current); b.onclick=()=>{ set(v); panel(); draw(); }; return b; }));
+}
+function check(box,set,key,mark,label,count){
+  const row=document.createElement("label"); row.className="row";
+  const input=document.createElement("input"); input.type="checkbox"; input.checked=set.has(key); input.onchange=()=>{ input.checked?set.add(key):set.delete(key); draw(); };
+  const icon=document.createElement("span"); icon.className="swatch"; icon.innerHTML=mark;
+  const n=el("span",count.toLocaleString("en-US")); n.className="n"; row.append(input,icon,el("span",label),n); box.append(row);
+}
+function panel(){
+  const t=TEXT[S.lang], ko=S.lang==="ko"?1:0; document.documentElement.lang=S.lang;
+  for(const k of ["panel","version","radius","max","cap","rels","types"]) $("t-"+k).textContent=t[k];
+  $("search").placeholder=t.search; $("search").setAttribute("aria-label",t.search); $("hint").textContent=S.evidence?"":t.hint;
+  $("max").value=S.max; $("v-max").textContent=S.max; $("cap").value=S.cap; $("v-cap").textContent=S.cap;
+  segment("version",[[1,t.before],[2,t.after]],S.version,v=>{ S.version=v; S.path=[]; index(); });
+  segment("radius",[[1,t.hop1],[2,t.hop2]],S.radius,v=>S.radius=v);
+  const count={}, types={}; G.edges.forEach(e=>{ if(e[5]&S.version) count[e[1]]=(count[e[1]]||0)+1; });
+  adj.forEach((a,i)=>{ if(a.length) types[typeOf(i)]=(types[typeOf(i)]||0)+1; });
+  $("rels").replaceChildren(); $("types").replaceChildren();
+  for(const [r,[color,dash]] of Object.entries(REL)) if(count[r]) check($("rels"),S.rels,r,`<svg width="22" height="8" aria-hidden="true"><line x1="0" y1="4" x2="22" y2="4" stroke="${color}" stroke-width="3" stroke-dasharray="${dash?dash.map(x=>x/2).join(" "):"none"}"/></svg>`,G.rels[r][ko],count[r]);
+  for(const [k,shape] of Object.entries(SHAPE)) if(types[k]) check($("types"),S.types,k,`<svg width="14" height="14" aria-hidden="true" fill="${k==="Drama"?"var(--mid)":k==="Person"?"var(--soft)":"none"}" stroke="var(--mid)">${MARK[shape]}</svg>`,t.type[k],types[k]);
+}
+function search(){
+  const q=norm($("search").value), box=$("hits"); box.replaceChildren(); if(!q) return;
+  const found=[]; keys.forEach((k,i)=>{ if(!adj[i].length) return; const s=Math.min(...k.map(x=>x===q?0:x.startsWith(q)?1:x.includes(q)?2:9)); if(s<9) found.push([s,-adj[i].length,i]); });
+  found.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(!found.length) box.append(el("li",TEXT[S.lang].none));
+  found.slice(0,7).forEach(([, ,i])=>{ const li=document.createElement("li"), b=el("button",name(i)+" "); b.type="button"; const n=G.nodes[i]; b.append(el("small",n[1]===n[2]?"":n[S.lang==="ko"?2:1])); b.onclick=()=>go(i); li.append(b); box.append(li); });
+}
+$("search").oninput=search; $("search").onkeydown=e=>{ if(e.key==="Enter") $("hits").querySelector("button")?.click(); };
+for(const k of ["max","cap"]){ $(k).oninput=()=>$("v-"+k).textContent=$(k).value; $(k).onchange=()=>{ S[k]=+$(k).value; draw(); }; }
+
+// ── Streamlit 과 주고받기. 혼자 열렸을 때는 화면 전체를 쓴다 ──
+const inside=window.parent!==window, send=(type,extra)=>window.parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
+let last="";
+function height(){ if(inside) send("streamlit:setFrameHeight",{height:S.evidence?(innerWidth<720?380:440):innerWidth<720?($("panel").open?980:620):760}); }
+// 휴대폰 폭에서는 패널을 접고, 넓어지면 늘 펼친다. 처음에는 폭이 0일 수 있어 크기가 바뀔 때마다 본다
+let narrow=null, wide=0;
+function fitWidth(){
+  if(!innerWidth) return; const now=innerWidth<720; if(now!==narrow){ narrow=now; $("panel").open=!now; }
+  height(); if(network&&Math.abs(innerWidth-wide)>40){ wide=innerWidth; clearTimeout(fitWidth.t); fitWidth.t=setTimeout(draw,150); }
+}
+addEventListener("resize",fitWidth);
+$("panel").ontoggle=()=>{ height(); setTimeout(()=>network?.redraw(),60); };
+function start(args={},theme){
+  const sig=JSON.stringify([args,theme?.backgroundColor]); if(sig===last) return; last=sig;
+  const m=/^#(..)(..)(..)/.exec(theme?.backgroundColor||""); document.documentElement.classList.toggle("dark",m?parseInt(m[1],16)<100:matchMedia("(prefers-color-scheme:dark)").matches);
+  if(args.lang) S.lang=args.lang; if(args.graph) S.version=args.graph==="before"?1:2;
+  if(args.focus&&ids.has(args.focus)&&args.seq!==S.seq){ S.center=ids.get(args.focus); S.path=(args.path||[]).map(n=>ids.get(n)).filter(n=>n!==undefined); S.seq=args.seq; }
+  S.evidence=args.evidence||null; $("app").classList.toggle("evidence",!!S.evidence);
+  index(); panel(); fitWidth(); wide=innerWidth; requestAnimationFrame(draw);
+}
+addEventListener("message",e=>{ if(e.data?.type==="streamlit:render") start(e.data.args,e.data.theme); });
+if(inside) send("streamlit:componentReady",{apiVersion:1}); else { document.body.style.padding="16px"; start({lang:new URLSearchParams(location.search).get("lang")||"en"}); }
+</script>
+</body>
+</html>

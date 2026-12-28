@@ -1,0 +1,205 @@
+{
+ "1": {
+  "expected": "김은숙 작가의 다른 작품. 후보 12편(시크릿 가든, 상속자들, 태양의 후예, 미스터 션샤인 등) 가운데 3편",
+  "stage": "그래프(변경 전)",
+  "cause": "변경 전에는 집필 관계(WROTE)가 없어 근거가 없다고 답했다.",
+  "before-en": {
+   "verdict": "틀림",
+   "picks": []
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시크릿 가든",
+    "Drama:상속자들",
+    "Drama:파리의 연인"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시크릿 가든",
+    "Drama:상속자들",
+    "Drama:파리의 연인"
+   ]
+  }
+ },
+ "2": {
+  "expected": "이민호, 김고은, 송혜교, 김지원 등. 원문에서 세면 김동균 7편, 김성오·윤세아·이정성·민준현 각 4편이 가장 많다",
+  "stage": "그래프(변경 전후)",
+  "cause": "변경 전에는 WORKED_WITH가 없다. 변경 후에 나온 8명은 모두 두 편 이상 함께했지만 횟수와 전체 인원이 모자란다. 'PD 역'처럼 배역 이름이 없는 출연을 추출에서 뺐기 때문이다. 김동균은 원문 7편, 그래프 5편이다. 이정성(4편)과 민준현(4편)은 목록에서 빠졌다.",
+  "before-en": {
+   "verdict": "틀림",
+   "picks": []
+  },
+  "after-en": {
+   "verdict": "일부 맞음",
+   "picks": [
+    "Person:김동균",
+    "Person:김성오",
+    "Person:김지원",
+    "Person:박아인",
+    "Person:윤세아",
+    "Person:강신일",
+    "Person:강주형",
+    "Person:김고은"
+   ]
+  },
+  "after-ko": {
+   "verdict": "일부 맞음",
+   "picks": [
+    "Person:김동균",
+    "Person:김성오",
+    "Person:김지원",
+    "Person:박아인",
+    "Person:윤세아",
+    "Person:강신일",
+    "Person:강주형",
+    "Person:김고은"
+   ]
+  }
+ },
+ "3": {
+  "expected": "시그널. 김은희 극본, 나의 아저씨를 연출한 김원석 연출",
+  "stage": "그래프(변경 전)",
+  "cause": "변경 전에는 집필 관계(WROTE)가 없어 근거가 없다고 답했다.",
+  "before-en": {
+   "verdict": "틀림",
+   "picks": []
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시그널"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시그널"
+   ]
+  }
+ },
+ "4": {
+  "expected": "도깨비",
+  "stage": "그래프(변경 전)",
+  "cause": "변경 전에는 집필 관계(WROTE)가 없어 근거가 없다고 답했다. 출연 관계만으로는 김은숙 작가의 작품인지 가릴 수 없다.",
+  "before-en": {
+   "verdict": "틀림",
+   "picks": []
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:쓸쓸하고 찬란하神 - 도깨비"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:쓸쓸하고 찬란하神 - 도깨비"
+   ]
+  }
+ },
+ "5": {
+  "expected": "나의 아저씨. 수집한 드라마 54편 가운데 김원석이 연출한 다른 작품은 이것뿐이다",
+  "stage": "",
+  "cause": "틀린 곳 없음. 수집하지 않은 작품은 답에 나오지 않는다.",
+  "before-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:나의 아저씨"
+   ]
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:나의 아저씨"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:나의 아저씨"
+   ]
+  }
+ },
+ "6": {
+  "expected": "상속자들, 태양의 후예, 미스터 션샤인, 눈물의 여왕 가운데 3편",
+  "stage": "",
+  "cause": "틀린 곳 없음. 이름이 같은 다른 김지원과 섞이지 않았다.",
+  "before-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:상속자들",
+    "Drama:눈물의 여왕",
+    "Drama:태양의 후예"
+   ]
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:상속자들",
+    "Drama:눈물의 여왕",
+    "Drama:태양의 후예"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:상속자들",
+    "Drama:눈물의 여왕",
+    "Drama:태양의 후예"
+   ]
+  }
+ },
+ "7": {
+  "expected": "시크릿 가든, 도깨비, 푸른 바다의 전설 등 판타지, SF, 로맨틱 코미디, 로맨스가 겹치는 작품",
+  "stage": "",
+  "cause": "틀린 곳 없음. 겹친 장르는 모두 원문의 정보 상자, 분류, 본문에 있다.",
+  "before-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시크릿 가든",
+    "Drama:쓸쓸하고 찬란하神 - 도깨비",
+    "Drama:시그널"
+   ]
+  },
+  "after-en": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시크릿 가든",
+    "Drama:쓸쓸하고 찬란하神 - 도깨비",
+    "Drama:시그널"
+   ]
+  },
+  "after-ko": {
+   "verdict": "맞음",
+   "picks": [
+    "Drama:시크릿 가든",
+    "Drama:쓸쓸하고 찬란하神 - 도깨비",
+    "Drama:시그널"
+   ]
+  }
+ },
+ "8": {
+  "expected": "우리들의 블루스",
+  "stage": "그래프(변경 전후)",
+  "cause": "변경 후에는 SET_IN을 뺐으므로 답할 수 없다(뺀 것의 대가). 변경 전에는 고독도 나왔다. 원문에는 두 인물이 제주에서 만났다고만 적혀 있어 배경으로 보기 어렵다. 추출이 넓게 잡은 것이다.",
+  "before-en": {
+   "verdict": "일부 맞음",
+   "picks": [
+    "Drama:우리들의 블루스",
+    "Drama:고독"
+   ]
+  },
+  "after-en": {
+   "verdict": "틀림",
+   "picks": []
+  },
+  "after-ko": {
+   "verdict": "틀림",
+   "picks": []
+  }
+ }
+}

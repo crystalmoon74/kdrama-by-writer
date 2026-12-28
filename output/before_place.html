@@ -1,0 +1,324 @@
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            
+            
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- 
+-->
+        
+        
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 560px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    <link rel="stylesheet" href="lib/vis-network.css"><script src="lib/vis-network.min.js"></script><style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+center,h1{display:none}
+.card{border:0!important;margin:0!important;padding:0!important}
+#mynetwork{border:0!important;height:100vh!important;width:100%!important;float:none!important}
+div.vis-tooltip{white-space:pre-line!important;max-width:340px;font:13px/1.55 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif!important;
+ color:#191919!important;background:#fff!important;border:1px solid #dcdcdc!important;border-radius:12px!important;padding:10px 12px!important;box-shadow:0 6px 24px rgba(0,0,0,.12)!important}
+</style></head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 5, "color": {"background": "#8a8a8a", "border": "#191919", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 22, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Location:\uc81c\uc8fc\ub3c4", "label": "\uc81c\uc8fc\ub3c4", "shape": "hexagon", "size": 22, "title": "\uc81c\uc8fc\ub3c4\n\uc7a5\uc18c \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 2\uac1c", "x": 0.0, "y": 0.0}, {"borderWidth": 2, "color": {"background": "#191919", "border": "#191919", "highlight": {"background": "#191919", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Drama:\uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4", "label": "\uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4", "shape": "square", "size": 11, "title": "\uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4\n\ub4dc\ub77c\ub9c8 \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 61\uac1c", "x": 380.0008829961084, "y": 248.45396434552612}, {"borderWidth": 2, "color": {"background": "#191919", "border": "#191919", "highlight": {"background": "#191919", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Drama:\uace0\ub3c5", "label": "\uace0\ub3c5", "shape": "square", "size": 11, "title": "\uace0\ub3c5\n\ub4dc\ub77c\ub9c8 \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 22\uac1c", "x": -379.9982340077832, "y": -248.45223237152206}]);
+                  edges = new vis.DataSet([{"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#00b894", "from": "Drama:\uace0\ub3c5", "title": "\uace0\ub3c5 \u2192 \ubc30\uacbd \uc7a5\uc18c (SET_IN) \u2192 \uc81c\uc8fc\ub3c4\n\ucd9c\ucc98 \ubb38\uc11c: \uace0\ub3c5 (\ub4dc\ub77c\ub9c8)", "to": "Location:\uc81c\uc8fc\ub3c4", "width": 3}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#00b894", "from": "Drama:\uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4", "title": "\uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4 \u2192 \ubc30\uacbd \uc7a5\uc18c (SET_IN) \u2192 \uc81c\uc8fc\ub3c4\n\ucd9c\ucc98 \ubb38\uc11c: \uc6b0\ub9ac\ub4e4\uc758 \ube14\ub8e8\uc2a4", "to": "Location:\uc81c\uc8fc\ub3c4", "width": 3}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false}, "edges": {"smooth": {"enabled": true, "type": "continuous"}}, "interaction": {"hover": true, "tooltipDelay": 80, "keyboard": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    <script>
+(function(){const b=[-400.9982340077832, -278.4522323715221, 449.0008829961084, 294.4539643455261],box=document.getElementById('mynetwork');
+function fit(){const s=Math.min(box.clientWidth/(b[2]-b[0]),box.clientHeight/(b[3]-b[1]),1.6)*0.97;
+ network.moveTo({position:{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2},scale:s})}
+fit();addEventListener('resize',()=>setTimeout(fit,60))})();
+</script></body>
+</html>

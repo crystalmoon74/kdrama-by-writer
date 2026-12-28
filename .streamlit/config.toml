@@ -1,0 +1,24 @@
+[theme]
+font = "Pretendard Variable:https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+baseRadius = "full"
+
+[theme.light]
+primaryColor = "#cc2446"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#fdf1f3"
+textColor = "#141416"
+borderColor = "#dcdde1"
+
+[theme.dark]
+primaryColor = "#cc2446"
+backgroundColor = "#111113"
+secondaryBackgroundColor = "#241b1e"
+textColor = "#f4f4f5"
+borderColor = "#35363b"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false

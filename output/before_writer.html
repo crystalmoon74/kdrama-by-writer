@@ -1,0 +1,324 @@
+<html lang="ko">
+    <head>
+        <meta charset="utf-8">
+        
+            <script>function neighbourhoodHighlight(params) {
+  // console.log("in nieghbourhoodhighlight");
+  allNodes = nodes.get({ returnType: "Object" });
+  // originalNodes = JSON.parse(JSON.stringify(allNodes));
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    highlightActive = true;
+    var i, j;
+    var selectedNode = params.nodes[0];
+    var degrees = 2;
+
+    // mark all nodes as hard to read.
+    for (let nodeId in allNodes) {
+      // nodeColors[nodeId] = allNodes[nodeId].color;
+      allNodes[nodeId].color = "rgba(200,200,200,0.5)";
+      if (allNodes[nodeId].hiddenLabel === undefined) {
+        allNodes[nodeId].hiddenLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+    var connectedNodes = network.getConnectedNodes(selectedNode);
+    var allConnectedNodes = [];
+
+    // get the second degree nodes
+    for (i = 1; i < degrees; i++) {
+      for (j = 0; j < connectedNodes.length; j++) {
+        allConnectedNodes = allConnectedNodes.concat(
+          network.getConnectedNodes(connectedNodes[j])
+        );
+      }
+    }
+
+    // all second degree nodes get a different color and their label back
+    for (i = 0; i < allConnectedNodes.length; i++) {
+      // allNodes[allConnectedNodes[i]].color = "pink";
+      allNodes[allConnectedNodes[i]].color = "rgba(150,150,150,0.75)";
+      if (allNodes[allConnectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[allConnectedNodes[i]].label =
+          allNodes[allConnectedNodes[i]].hiddenLabel;
+        allNodes[allConnectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // all first degree nodes get their own color and their label back
+    for (i = 0; i < connectedNodes.length; i++) {
+      // allNodes[connectedNodes[i]].color = undefined;
+      allNodes[connectedNodes[i]].color = nodeColors[connectedNodes[i]];
+      if (allNodes[connectedNodes[i]].hiddenLabel !== undefined) {
+        allNodes[connectedNodes[i]].label =
+          allNodes[connectedNodes[i]].hiddenLabel;
+        allNodes[connectedNodes[i]].hiddenLabel = undefined;
+      }
+    }
+
+    // the main node gets its own color and its label back.
+    // allNodes[selectedNode].color = undefined;
+    allNodes[selectedNode].color = nodeColors[selectedNode];
+    if (allNodes[selectedNode].hiddenLabel !== undefined) {
+      allNodes[selectedNode].label = allNodes[selectedNode].hiddenLabel;
+      allNodes[selectedNode].hiddenLabel = undefined;
+    }
+  } else if (highlightActive === true) {
+    // console.log("highlightActive was true");
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      // allNodes[nodeId].color = "purple";
+      allNodes[nodeId].color = nodeColors[nodeId];
+      // delete allNodes[nodeId].color;
+      if (allNodes[nodeId].hiddenLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].hiddenLabel;
+        allNodes[nodeId].hiddenLabel = undefined;
+      }
+    }
+    highlightActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    // console.log("Nothing was selected");
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        // console.log(allNodes[nodeId]);
+        // allNodes[nodeId].color = {};
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function filterHighlight(params) {
+  allNodes = nodes.get({ returnType: "Object" });
+  // if something is selected:
+  if (params.nodes.length > 0) {
+    filterActive = true;
+    let selectedNodes = params.nodes;
+
+    // hiding all nodes and saving the label
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = true;
+      if (allNodes[nodeId].savedLabel === undefined) {
+        allNodes[nodeId].savedLabel = allNodes[nodeId].label;
+        allNodes[nodeId].label = undefined;
+      }
+    }
+
+    for (let i=0; i < selectedNodes.length; i++) {
+      allNodes[selectedNodes[i]].hidden = false;
+      if (allNodes[selectedNodes[i]].savedLabel !== undefined) {
+        allNodes[selectedNodes[i]].label = allNodes[selectedNodes[i]].savedLabel;
+        allNodes[selectedNodes[i]].savedLabel = undefined;
+      }
+    }
+
+  } else if (filterActive === true) {
+    // reset all nodes
+    for (let nodeId in allNodes) {
+      allNodes[nodeId].hidden = false;
+      if (allNodes[nodeId].savedLabel !== undefined) {
+        allNodes[nodeId].label = allNodes[nodeId].savedLabel;
+        allNodes[nodeId].savedLabel = undefined;
+      }
+    }
+    filterActive = false;
+  }
+
+  // transform the object into an array
+  var updateArray = [];
+  if (params.nodes.length > 0) {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  } else {
+    for (let nodeId in allNodes) {
+      if (allNodes.hasOwnProperty(nodeId)) {
+        updateArray.push(allNodes[nodeId]);
+      }
+    }
+    nodes.update(updateArray);
+  }
+}
+
+function selectNode(nodes) {
+  network.selectNodes(nodes);
+  neighbourhoodHighlight({ nodes: nodes });
+  return nodes;
+}
+
+function selectNodes(nodes) {
+  network.selectNodes(nodes);
+  filterHighlight({nodes: nodes});
+  return nodes;
+}
+
+function highlightFilter(filter) {
+  let selectedNodes = []
+  let selectedProp = filter['property']
+  if (filter['item'] === 'node') {
+    let allNodes = nodes.get({ returnType: "Object" });
+    for (let nodeId in allNodes) {
+      if (allNodes[nodeId][selectedProp] && filter['value'].includes((allNodes[nodeId][selectedProp]).toString())) {
+        selectedNodes.push(nodeId)
+      }
+    }
+  }
+  else if (filter['item'] === 'edge'){
+    let allEdges = edges.get({returnType: 'object'});
+    // check if the selected property exists for selected edge and select the nodes connected to the edge
+    for (let edge in allEdges) {
+      if (allEdges[edge][selectedProp] && filter['value'].includes((allEdges[edge][selectedProp]).toString())) {
+        selectedNodes.push(allEdges[edge]['from'])
+        selectedNodes.push(allEdges[edge]['to'])
+      }
+    }
+  }
+  selectNodes(selectedNodes)
+}</script>
+            
+            
+            
+            
+            
+            
+            
+            
+
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- 
+-->
+        
+        
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 560px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    <link rel="stylesheet" href="lib/vis-network.css"><script src="lib/vis-network.min.js"></script><style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+center,h1{display:none}
+.card{border:0!important;margin:0!important;padding:0!important}
+#mynetwork{border:0!important;height:100vh!important;width:100%!important;float:none!important}
+div.vis-tooltip{white-space:pre-line!important;max-width:340px;font:13px/1.55 Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif!important;
+ color:#191919!important;background:#fff!important;border:1px solid #dcdcdc!important;border-radius:12px!important;padding:10px 12px!important;box-shadow:0 6px 24px rgba(0,0,0,.12)!important}
+</style></head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 5, "color": {"background": "#ffffff", "border": "#191919", "highlight": {"background": "#ffffff", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 22, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Person:\uae40\uc740\uc219", "label": "\uae40\uc740\uc219", "shape": "dot", "size": 22, "title": "\uae40\uc740\uc219\n\uc778\ubb3c \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 23\uac1c", "x": 8.000926952795332, "y": 16.629675670115923}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:SBS \uc5f0\uae30\ub300\uc0c1", "label": "SBS \uc5f0\uae30\ub300\uc0c1", "shape": "star", "size": 11, "title": "SBS \uc5f0\uae30\ub300\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 130\uac1c", "x": -60.42016841729608, "y": -56.37032432988408}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ubc31\uc0c1\uc608\uc220\ub300\uc0c1", "label": "\ubc31\uc0c1\uc608\uc220\ub300\uc0c1", "shape": "star", "size": 11, "title": "\ubc31\uc0c1\uc608\uc220\ub300\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 65\uac1c", "x": -82.99907304720466, "y": 18.7269214692397}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:KBS \uc5f0\uae30\ub300\uc0c1", "label": "KBS \uc5f0\uae30\ub300\uc0c1", "shape": "star", "size": 11, "title": "KBS \uc5f0\uae30\ub300\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 53\uac1c", "x": -292.7891588869345, "y": -118.00069042990037}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ucf54\ub9ac\uc544\ub4dc\ub77c\ub9c8\uc5b4\uc6cc\uc988", "label": "\ucf54\ub9ac\uc544\ub4dc\ub77c\ub9c8\uc5b4\uc6cc\uc988", "shape": "star", "size": 11, "title": "\ucf54\ub9ac\uc544\ub4dc\ub77c\ub9c8\uc5b4\uc6cc\uc988\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 17\uac1c", "x": 258.0880957474271, "y": -213.85227011529588}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\uc11c\uc6b8 \ub4dc\ub77c\ub9c8 \uc5b4\uc6cc\uc988", "label": "\uc11c\uc6b8 \ub4dc\ub77c\ub9c8 \uc5b4\uc6cc\uc988", "shape": "star", "size": 11, "title": "\uc11c\uc6b8 \ub4dc\ub77c\ub9c8 \uc5b4\uc6cc\uc988\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 9\uac1c", "x": -94.14254897470634, "y": 184.78071370933617}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1", "label": "\ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1", "shape": "star", "size": 11, "title": "\ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 8\uac1c", "x": -231.16969827569713, "y": 241.70019196128362}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:SBS \uc0c1\ubc18\uae30 \uc791\ud488\uc0c1 \ubc0f \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd", "label": "SBS \uc0c1\ubc18\uae30 \uc791\ud488\uc0c1 \ubc0f\u2026", "shape": "star", "size": 11, "title": "SBS \uc0c1\ubc18\uae30 \uc791\ud488\uc0c1 \ubc0f \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 7\uac1c", "x": 341.3873423905778, "y": -63.62148808814523}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ub300\ud55c\ubbfc\uad6d \ub300\uc911\ubb38\ud654\uc608\uc220\uc0c1", "label": "\ub300\ud55c\ubbfc\uad6d \ub300\uc911\ubb38\ud654\uc608\uc220\uc0c1", "shape": "star", "size": 11, "title": "\ub300\ud55c\ubbfc\uad6d \ub300\uc911\ubb38\ud654\uc608\uc220\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 5\uac1c", "x": -382.97873146424286, "y": 21.982236635393125}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc5b4\uc6cc\uc988", "label": "\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc5b4\uc6cc\uc988", "shape": "star", "size": 11, "title": "\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc5b4\uc6cc\uc988\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 2\uac1c", "x": 185.03933933519087, "y": -273.98689753002066}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ud55c\uad6dPD\ub300\uc0c1", "label": "\ud55c\uad6dPD\ub300\uc0c1", "shape": "star", "size": 11, "title": "\ud55c\uad6dPD\ub300\uc0c1\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 2\uac1c", "x": 21.284784570801488, "y": 349.7001919612836}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:SBS 4/4\ubd84\uae30 \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd", "label": "SBS 4/4\ubd84\uae30 \ud2b9\ubcc4\uc0c1\u2026", "shape": "star", "size": 11, "title": "SBS 4/4\ubd84\uae30 \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 1\uac1c", "x": -106.96696759520668, "y": 295.7001919612836}, {"borderWidth": 2, "color": {"background": "#8a8a8a", "border": "#8a8a8a", "highlight": {"background": "#8a8a8a", "border": "#191919"}}, "font": {"color": "#191919", "face": "Pretendard, Noto Sans KR, Malgun Gothic, sans-serif", "size": 16, "strokeColor": "#ffffff", "strokeWidth": 4}, "id": "Award:\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc2dc\uc0c1\uc2dd", "label": "\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc2dc\uc0c1\uc2dd", "shape": "star", "size": 11, "title": "\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc2dc\uc0c1\uc2dd\n\uc2dc\uc0c1\uc2dd \u00b7 \uadf8\ub798\ud504 \uc804\uccb4\uc5d0\uc11c \uc5e3\uc9c0 1\uac1c", "x": 184.08793839288273, "y": 287.10590240998977}]);
+                  edges = new vis.DataSet([{"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 KBS \uc5f0\uae30\ub300\uc0c1\n\uc5f0\ub3c4: 2016 \u00b7 \ubd80\ubb38: \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \ud0dc\uc591\uc758 \ud6c4\uc608\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00)", "to": "Award:KBS \uc5f0\uae30\ub300\uc0c1", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 SBS 4/4\ubd84\uae30 \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd\n\uc5f0\ub3c4: 2004 \u00b7 \ubd80\ubb38: \uc791\uac00\ud2b9\ubcc4\uc0c1 \u00b7 \uc791\ud488: \ud30c\ub9ac\uc758 \uc5f0\uc778\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00)", "to": "Award:SBS 4/4\ubd84\uae30 \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 SBS \uc0c1\ubc18\uae30 \uc791\ud488\uc0c1 \ubc0f \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd\n\uc5f0\ub3c4: 2008 \u00b7 \ubd80\ubb38: \ud2b9\ubcc4\uc0c1 \u00b7 \uc791\ud488: \uc628\uc5d0\uc5b4\n\uc5f0\ub3c4: 2009 \u00b7 \ubd80\ubb38: \ud2b9\ubcc4\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud2f0\ud640\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \ud2b9\ubcc4\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\uc5f0\ub3c4: 2005 \u00b7 \ubd80\ubb38: \ud2b9\ubcc4\uc0c1 \u00b7 \uc791\ud488: \ud30c\ub9ac\uc758 \uc5f0\uc778\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \uc2dc\ud06c\ub9bf \uac00\ub4e0 (\ub4dc\ub77c\ub9c8), \uc2dc\ud2f0\ud640 (\ub4dc\ub77c\ub9c8), \ud30c\ub9ac\uc758 \uc5f0\uc778", "to": "Award:SBS \uc0c1\ubc18\uae30 \uc791\ud488\uc0c1 \ubc0f \ud2b9\ubcc4\uc0c1 \uc2dc\uc0c1\uc2dd", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 SBS \uc5f0\uae30\ub300\uc0c1\n\uc5f0\ub3c4: 2012 \u00b7 \ubd80\ubb38: \uacf5\ub85c\uc0c1\n\uc5f0\ub3c4: 2012 \u00b7 \ubd80\ubb38: \uacf5\ub85c\uc0c1 \u00b7 \uc791\ud488: \uc2e0\uc0ac\uc758 \ud488\uaca9\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \uc2e0\uc0ac\uc758 \ud488\uaca9", "to": "Award:SBS \uc5f0\uae30\ub300\uc0c1", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ub300\ud55c\ubbfc\uad6d \ub300\uc911\ubb38\ud654\uc608\uc220\uc0c1\n\uc5f0\ub3c4: 2016 \u00b7 \ubd80\ubb38: \ub300\ud1b5\ub839 \ud45c\ucc3d \u00b7 \uc791\ud488: \ud0dc\uc591\uc758 \ud6c4\uc608\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00)", "to": "Award:\ub300\ud55c\ubbfc\uad6d \ub300\uc911\ubb38\ud654\uc608\uc220\uc0c1", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc2dc\uc0c1\uc2dd\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \ubc29\uc1a1\uc601\uc0c1\uadf8\ub791\ud504\ub9ac \uad6d\ubb34\ucd1d\ub9ac \ud45c\ucc3d \ucd5c\uc6b0\uc218 \uc791\uac00\ubd80\ubb38 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00)", "to": "Award:\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc2dc\uc0c1\uc2dd", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc5b4\uc6cc\uc988\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \uad6d\ubb34\ucd1d\ub9ac \ud45c\ucc3d \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\ucd9c\ucc98 \ubb38\uc11c: \uc2dc\ud06c\ub9bf \uac00\ub4e0 (\ub4dc\ub77c\ub9c8)", "to": "Award:\ub300\ud55c\ubbfc\uad6d \ucf58\ud150\uce20 \uc5b4\uc6cc\uc988", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ubc31\uc0c1\uc608\uc220\ub300\uc0c1\n\uc5f0\ub3c4: 2005 \u00b7 \ubd80\ubb38: TV\ubd80\ubb38 \uadf9\ubcf8\uc0c1 \u00b7 \uc791\ud488: \ud30c\ub9ac\uc758 \uc5f0\uc778\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: TV\ubd80\ubb38 \uadf9\ubcf8\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\uc5f0\ub3c4: 2017 \u00b7 \ubd80\ubb38: TV\ubd80\ubb38 \ub300\uc0c1 \u00b7 \uc791\ud488: \uc4f8\uc4f8\ud558\uace0 \ucc2c\ub780\ud558\u795e - \ub3c4\uae68\ube44\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: TV\ubd80\ubb38 \uc2dc\ub098\ub9ac\uc624\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \uc2dc\ud06c\ub9bf \uac00\ub4e0 (\ub4dc\ub77c\ub9c8), \ud30c\ub9ac\uc758 \uc5f0\uc778", "to": "Award:\ubc31\uc0c1\uc608\uc220\ub300\uc0c1", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \uc11c\uc6b8 \ub4dc\ub77c\ub9c8 \uc5b4\uc6cc\uc988\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \ud55c\ub958\ud2b9\ubcc4\uc0c1 \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\uc5f0\ub3c4: 2026 \u00b7 \ubd80\ubb38: \uace8\ub4e0\ubc84\ub4dc\uc0c1 \u00b7 \uc791\ud488: \ub2e4 \uc774\ub8e8\uc5b4\uc9c8\uc9c0\ub2c8\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \ud55c\ub958\ub4dc\ub77c\ub9c8 \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \uc2dc\ud06c\ub9bf \uac00\ub4e0 (\ub4dc\ub77c\ub9c8)", "to": "Award:\uc11c\uc6b8 \ub4dc\ub77c\ub9c8 \uc5b4\uc6cc\uc988", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ucf54\ub9ac\uc544\ub4dc\ub77c\ub9c8\uc5b4\uc6cc\uc988\n\uc5f0\ub3c4: 2011 \u00b7 \ubd80\ubb38: \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \uc2dc\ud06c\ub9bf \uac00\ub4e0\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \uc2dc\ud06c\ub9bf \uac00\ub4e0 (\ub4dc\ub77c\ub9c8)", "to": "Award:\ucf54\ub9ac\uc544\ub4dc\ub77c\ub9c8\uc5b4\uc6cc\uc988", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ud55c\uad6dPD\ub300\uc0c1\n\uc5f0\ub3c4: 2017 \u00b7 \ubd80\ubb38: \uc81c\uc791\ubd80\ubb38\uc0c1 TV\uc791\uac00 \ubd80\ubb38 \u00b7 \uc791\ud488: \ud0dc\uc591\uc758 \ud6c4\uc608\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00)", "to": "Award:\ud55c\uad6dPD\ub300\uc0c1", "width": 1}, {"arrows": {"to": {"enabled": true, "scaleFactor": 0.5}}, "color": "#c9c9c9", "from": "Person:\uae40\uc740\uc219", "title": "\uae40\uc740\uc219 \u2192 \uc218\uc0c1 (WON_AWARD) \u2192 \ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1\n\ubd80\ubb38: \ub4dc\ub77c\ub9c8 \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \ub354 \uae00\ub85c\ub9ac\n\uc5f0\ub3c4: 2023 \u00b7 \ubd80\ubb38: \ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1 - \ub4dc\ub77c\ub9c8 \ubd80\ubb38 \u00b7 \uc791\ud488: \ub354 \uae00\ub85c\ub9ac\n\uc5f0\ub3c4: 2023 \u00b7 \ubd80\ubb38: \ub4dc\ub77c\ub9c8 \uc791\uac00\uc0c1 \u00b7 \uc791\ud488: \ub354 \uae00\ub85c\ub9ac\n\ucd9c\ucc98 \ubb38\uc11c: \uae40\uc740\uc219 (\uc791\uac00), \ub354 \uae00\ub85c\ub9ac", "to": "Award:\ud55c\uad6d\ubc29\uc1a1\uc791\uac00\uc0c1", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false}, "edges": {"smooth": {"enabled": true, "type": "continuous"}}, "interaction": {"hover": true, "tooltipDelay": 80, "keyboard": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    <script>
+(function(){const b=[-483.97873146424286, -357.98689753002066, 458.3873423905778, 395.7001919612836],box=document.getElementById('mynetwork');
+function fit(){const s=Math.min(box.clientWidth/(b[2]-b[0]),box.clientHeight/(b[3]-b[1]),1.6)*0.97;
+ network.moveTo({position:{x:(b[0]+b[2])/2,y:(b[1]+b[3])/2},scale:s})}
+fit();addEventListener('resize',()=>setTimeout(fit,60))})();
+</script></body>
+</html>
