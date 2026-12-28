@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 LOG = ROOT / "TEST_LOG.md"
-GROUPS = {"test_graph": "자료와 그래프", "test_names": "이름 찾기", "test_agent": "에이전트 흐름(가짜 모델)", "test_app": "웹 화면", "test_release": "배포 파일"}
+GROUPS = {"test_graph": "자료와 그래프", "test_names": "이름 찾기", "test_agent": "에이전트 흐름(가짜 모델)", "test_app": "웹 화면", "test_app_limit": "웹 화면(하루 한도)", "test_release": "배포 파일"}
 MARK = "<!-- 자동 기록: run_tests.py 가 이 줄 아래에 최신 결과부터 덧붙인다 -->\n"
 
 

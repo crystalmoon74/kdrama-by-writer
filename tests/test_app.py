@@ -32,7 +32,7 @@ class Fake:
         yield {"no_evidence": EMPTY | {"answer": "reply to " + state["question"]}}
 
 
-class AppFlow(unittest.TestCase):
+class AppCase(unittest.TestCase):
     def setUp(self):
         st.cache_resource.clear()
         agent.loaded_from = fresh.stamp()       # 가짜로 바꾼 모듈을 다시 불러오지 않게 한다
@@ -58,6 +58,8 @@ class AppFlow(unittest.TestCase):
     def page(self, at=None):
         return " ".join(str(getattr(e, "body", "") or getattr(e.proto, "body", "")) for e in (at or self.at).get("html"))
 
+
+class AppFlow(AppCase):
     def test_first_screen_is_english_with_examples(self):
         labels = [b.label for b in self.at.button]
         self.assertIn("Recommend other dramas by the writer of Goblin.", labels)
@@ -102,15 +104,6 @@ class AppFlow(unittest.TestCase):
         self.assertIn("limit of 20", self.ask("one more"))
         self.assertEqual(len(self.fake.calls), 20)
         self.assertEqual(self.ask("q3"), "")        # 저장한 답은 한도와 상관없이 본다
-
-    def test_daily_limit_is_shared_by_visitors(self):
-        for v in range(15):
-            at = self.visitor()
-            for i in range(20):
-                self.ask(f"v{v} q{i}", at)
-        self.assertEqual(len(self.fake.calls), 300)
-        self.assertIn("limit for today", self.ask("one more", self.visitor()))
-        self.assertEqual(len(self.fake.calls), 300)
 
     def test_changed_files_are_loaded_again(self):
         kept = dict(sys.modules)
